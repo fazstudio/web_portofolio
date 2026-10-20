@@ -1,0 +1,25 @@
+Catetan Fitur yang ada di WEB Protofolio 
+
+1. Floating Glassmorphism Navbar: Navigasi bar melayang di bagian atas dengan efek latar
+ belakang buram (backdrop-blur) dan
+ border tipis yang estetik.
+
+2. Logo Profil Interaktif (Modal Trigger): Tombol logo huruf "F" bulat di pojok kiri navbar yang kalau 
+ diklik bakal nampilin pop-up Modal Profile berisi cerita kehidupan dan profil singkat.
+
+3. Hero Section Bergaya Modern: Menampilkan perpaduan identitas
+ TKJ & Multimedia lengkap dengan efek glow latar belakang dan kartu foto profil.
+
+4. Animasi Scroll-Driven Dinamis (scroll-unfold): Setiap section web (About, Skills, Projects, Footer) punya animasi transisi 
+ yang otomatis "membuka" perlahan pas discroll ke bawah dan ngebalik arah pas discroll ke atas.
+
+5. Tech Stack & Tools Showcase: Grid card interaktif buat nunjukin daftar keahlian software dan 
+ hardware lu (CapCut, Lightroom, OBS Studio, Mikrotik Basic, Canva) yang dilengkapi efek hover.
+
+6.Featured Work / Proyek Section: Bagian khusus buat nampilin daftar kegiatan dan proyek nyata (Infrastruktur Jaringan & Multimedia).
+
+7. Tombol Kirim Surel Langsung (Gmail Web): Tombol kontak di bagian footer yang kalau diklik bakal langsung membuka tab Gmail 
+ versi web dengan alamat tujuan (fathihfathin@gmail.com) dan subject yang terisi otomatis.
+
+8. Desain Tema Gelap (Dark Mode Aesthetic): Mengusung palet warna gelap modern (#09090b dengan aksen 
+ teks zinc & biru neon) yang cocok banget buat vibe anak IT/developer masa kini.

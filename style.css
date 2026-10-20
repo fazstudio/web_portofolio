@@ -1,0 +1,107 @@
+/* style.css - External Styling */
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Biar anchor (#about, #skills, dst) nggak ketutup navbar melayang */
+section[id],
+footer[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ===== Animasi Opening Halaman =====
+   PENTING: pakai fill-mode "backwards", BUKAN "forwards".
+   "forwards" membuat transform: translateY(0) menempel permanen di <body>,
+   dan itu mengubah body jadi containing block untuk semua elemen position:fixed
+   (navbar & modal jadi ikut ter-scroll / salah posisi). */
+@keyframes introFade {
+  0%   { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-intro {
+  animation: introFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* ===== Animasi Semut / Moving Dashed Border ===== */
+@keyframes marchingAnts {
+  0%   { background-position: 0 0; }
+  100% { background-position: 30px 0; }
+}
+
+.ant-divider {
+  background-image: linear-gradient(90deg, #3b82f6 50%, transparent 50%);
+  background-size: 15px 2px;
+  background-repeat: repeat-x;
+  height: 1px;
+  width: 100%;
+  opacity: 0.4;
+}
+
+.ant-divider-anim {
+  animation: marchingAnts 1.2s linear infinite;
+}
+
+/* ===== ANIMASI SCROLL-DRIVEN =====
+   Membuka saat scroll ke bawah, menutup lagi saat scroll ke atas.
+   Dibungkus @supports supaya browser yang belum mendukung (Firefox/Safari lama)
+   tetap menampilkan konten normal, bukan transparan. */
+@keyframes unfoldEffect {
+  0% {
+    opacity: 0;
+    transform: translateY(120px) scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-unfold {
+    animation: unfoldEffect linear both;
+    animation-timeline: view();
+    /* Selesai di "entry 80%" (bukan "cover 50%") supaya section paling bawah
+       (footer) tetap bisa terbuka penuh saat halaman sudah mentok di dasar. */
+    animation-range: entry 5% entry 80%;
+  }
+}
+
+/* ===== MODAL PROFIL =====
+   Dikontrol lewat class .is-open (diatur dari JS), jadi nggak perlu
+   hack !important atau display:none manual lagi. */
+#profileModal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#profileModal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#profileModal #modalContent {
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+#profileModal.is-open #modalContent {
+  transform: scale(1);
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  .animate-intro,
+  .ant-divider-anim,
+  .scroll-unfold {
+    animation: none !important;
+  }
+}

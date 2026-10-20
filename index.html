@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fathih Fathin — Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          // Font didaftarkan di Tailwind supaya class font-mono / font-sans
+          // pasti memakai JetBrains Mono / Inter (tidak ditimpa default Tailwind)
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- External CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen relative overflow-x-hidden selection:bg-blue-500 selection:text-white animate-intro">
+
+  <!-- Ambient Glow Background -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] max-w-full h-[400px] bg-blue-600/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+
+  <!-- FLOATING NAVBAR -->
+  <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
+    <nav class="flex items-center gap-3 sm:gap-7 bg-zinc-900/80 backdrop-blur-xl px-4 sm:px-6 py-2.5 rounded-full border border-zinc-800 shadow-2xl text-xs sm:text-sm font-medium text-zinc-400 whitespace-nowrap">
+      <!-- Tombol Logo F untuk Membuka Modal Profil -->
+      <button type="button" onclick="openProfileModal()" aria-haspopup="dialog" aria-controls="profileModal" class="w-7 h-7 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xs hover:scale-110 transition shadow-lg shadow-blue-500/30 cursor-pointer" title="Klik untuk lihat profil singkat!">F</button>
+
+      <a href="#home" class="text-zinc-100 hover:text-white transition">Home</a>
+      <a href="#about" class="hover:text-white transition">About</a>
+      <a href="#skills" class="hover:text-white transition">Skills</a>
+      <a href="#projects" class="hover:text-white transition">Work</a>
+      <a href="#contact" class="hover:text-white transition">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="max-w-6xl mx-auto px-6 pt-36 pb-20 min-h-screen flex items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+
+      <div class="lg:col-span-5 flex justify-center">
+        <!-- "group" dipasang di pembungkus ini supaya glow & foto sama-sama bereaksi saat hover -->
+        <div class="relative group w-full max-w-sm">
+          <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[2.2rem] blur-xl opacity-40 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
+
+          <div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-zinc-700/80 bg-zinc-900">
+            <img src="pp1.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop'" alt="Fathih Fathin" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500 opacity-95">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-transparent opacity-80"></div>
+
+            <div class="absolute bottom-4 left-4 right-4 p-2">
+              <p class="text-xs font-mono tracking-widest uppercase text-blue-400">TKJ & Multimedia</p>
+              <p class="text-sm font-bold text-white">Fathih Fathin Azukhruf</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-zinc-900/90 backdrop-blur border border-zinc-800 px-3.5 py-1.5 rounded-full text-xs text-zinc-300 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+          <span class="font-mono">Status: Available for opportunities</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+           Multimedia Systems & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Engineering Networks</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-zinc-400 font-normal leading-relaxed">
+          Selamat datang di portofolio saya. Nama saya <strong class="text-zinc-200 font-semibold">Fathih Fathin Azukhruf</strong>. Saya adalah pelajar yang berfokus mendalami bidang Teknik Komputer dan Jaringan, serta memiliki ketertarikan aktif pada produksi video, manajemen siaran langsung, dan penyuntingan konten visual secara profesional.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects" class="inline-flex items-center gap-2 bg-blue-600 text-white font-medium text-sm px-6 py-3.5 rounded-xl hover:bg-blue-500 transition shadow-lg shadow-blue-600/20">
+            <span>Lihat Portofolio</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 bg-zinc-900 text-zinc-200 font-medium text-sm px-6 py-3.5 rounded-xl border border-zinc-800 hover:border-zinc-700 transition shadow-sm">
+            <span>Hubungi Saya</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-6"><div class="ant-divider ant-divider-anim"></div></div>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="max-w-6xl mx-auto px-6 py-20 scroll-unfold">
+    <div class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-blue-400 mb-1">// 01. ABOUT ME</h2>
+      <p class="text-2xl font-bold text-white">Kompetensi Teknis dan Kreatif</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-zinc-900/60 backdrop-blur p-6 rounded-3xl border border-zinc-800/80 shadow-sm space-y-3 hover:border-zinc-700 transition">
+        <span class="text-2xl">💻</span>
+        <h3 class="text-lg font-bold text-white mt-2">Jaringan Komputer & Infrastruktur</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Mempelajari dasar-dasar konfigurasi jaringan, perancangan jalur kabel, manajemen perangkat keras server, dan implementasi layanan cloud penunjang produktivitas jaringan komputer.
+        </p>
+      </div>
+
+      <div class="bg-zinc-900/60 backdrop-blur p-6 rounded-3xl border border-zinc-800/80 shadow-sm space-y-3 hover:border-zinc-700 transition">
+        <span class="text-2xl">🎬</span>
+        <h3 class="text-lg font-bold text-white mt-2">Multimedia & Produksi Visual</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Berpengalaman dalam pengoperasian perangkat lunak penyuntingan video serta penataan sistem penyiaran langsung (live streaming) guna mendukung kebutuhan dokumentasi dan publikasi digital.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-6"><div class="ant-divider ant-divider-anim"></div></div>
+
+  <!-- SKILLS SECTION -->
+<!-- SKILLS SECTION -->
+  <section id="skills" class="max-w-6xl mx-auto px-6 py-20 scroll-unfold">
+    <h2 class="text-xs font-mono uppercase tracking-widest text-blue-400 mb-8">// 02. TECH STACK & TOOLS</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+      <!-- CapCut -->
+      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/capcut.svg" alt="CapCut" class="w-full h-full object-contain invert brightness-200">
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">CapCut</span>
+          </div>
+          <h3 class="font-bold text-zinc-200 text-sm">Video Editing</h3>
+        </div>
+        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">Professional Video & Shorts</p>
+      </div>
+
+      <!-- Lightroom -->
+      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobelightroom.svg" alt="Lightroom" class="w-full h-full object-contain" style="filter: invert(58%) sepia(88%) saturate(1478%) hue-rotate(175deg) brightness(97%) contrast(96%);">
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Lightroom</span>
+          </div>
+          <h3 class="font-bold text-zinc-200 text-sm">Photo Editing</h3>
+        </div>
+        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">AI Color Grading & Retouch</p>
+      </div>
+
+      <!-- OBS Studio -->
+      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/obsstudio.svg" alt="OBS Studio" class="w-full h-full object-contain invert brightness-200">
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">OBS</span>
+          </div>
+          <h3 class="font-bold text-zinc-200 text-sm">Live Broadcasting</h3>
+        </div>
+        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">Zero-lag Live Streaming</p>
+      </div>
+
+      <!-- Mikrotik -->
+      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/mikrotik.svg" alt="MikroTik" class="w-full h-full object-contain" style="filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(200deg) brightness(101%) contrast(101%);">
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Mikrotik Basic</span>
+          </div>
+          <h3 class="font-bold text-zinc-200 text-sm">Network Cloud</h3>
+        </div>
+        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">Router & Server Setup</p>
+      </div>
+
+      <!-- Canva -->
+      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/canva.svg" alt="Canva" class="w-full h-full object-contain" style="filter: invert(53%) sepia(48%) saturate(928%) hue-rotate(212deg) brightness(98%) contrast(97%);">
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Canva</span>
+          </div>
+          <h3 class="font-bold text-zinc-200 text-sm">Visual Presentation</h3>
+        </div>
+        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">UI Layout & Creator Pro</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="max-w-6xl mx-auto px-6 py-20 scroll-unfold">
+    <div class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-blue-400">// 03. FEATURED WORK</h2>
+      <p class="text-2xl font-bold text-white mt-1">Daftar Kegiatan & Proyek</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <div class="bg-zinc-900/60 backdrop-blur p-6 rounded-3xl border border-zinc-800/80 shadow-sm flex flex-col justify-between space-y-4 hover:border-zinc-700 transition">
+        <div>
+          <span class="text-xs font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full">Infrastruktur Jaringan</span>
+          <h3 class="text-lg font-bold text-white mt-3">Integrasi Kabel Jaringan & Server</h3>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Penyusunan jalur komunikasi data jarak jauh menggunakan media konversi yang disesuaikan dengan kebutuhan teknis di lapangan.</p>
+        </div>
+        <div class="pt-4 border-t border-zinc-800 text-xs font-mono text-zinc-500">Perangkat: Ruijie Cloud, Perangkat LAN</div>
+      </div>
+
+      <div class="bg-zinc-900/60 backdrop-blur p-6 rounded-3xl border border-zinc-800/80 shadow-sm flex flex-col justify-between space-y-4 hover:border-zinc-700 transition">
+        <div>
+          <span class="text-xs font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20 px-3 py-1 rounded-full">Multimedia</span>
+          <h3 class="text-lg font-bold text-white mt-3">Pengaturan Siaran & Presentasi Visual</h3>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Pengelolaan perangkat lunak siaran serta tata letak tampilan layar ganda guna mendukung kelancaran kegiatan presentasi dan acara.</p>
+        </div>
+        <div class="pt-4 border-t border-zinc-800 text-xs font-mono text-zinc-500">Perangkat: OBS Studio, Audio Mixer, Canva</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-6"><div class="ant-divider ant-divider-anim"></div></div>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="max-w-6xl mx-auto px-6 py-20 text-center space-y-6 scroll-unfold">
+    <h2 class="text-3xl font-bold text-white">Kontak</h2>
+    <p class="text-zinc-400 max-w-md mx-auto text-sm leading-relaxed">Silakan hubungi melalui alamat surel di bawah ini untuk keperluan komunikasi profesional atau kerja sama.</p>
+    <div>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=fathihfathin@gmail.com&su=Halo%20Fathih%2C%20Saya%20ingin%20bekerjasama" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white font-medium text-sm px-8 py-4 rounded-xl hover:bg-blue-500 transition shadow-lg shadow-blue-600/20">
+        Kirim Surel (Gmail Web)
+      </a>
+    </div>
+    <p class="text-xs font-mono text-zinc-600 pt-8">© 2026 Fathih Fathin Azukhruf. All rights reserved.</p>
+  </footer>
+
+  <!-- MODAL PROFILE (status buka/tutup diatur lewat class .is-open di style.css) -->
+  <div id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" aria-hidden="true" class="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 backdrop-blur-md px-4">
+    <div class="bg-zinc-900 border border-zinc-800 max-w-lg w-full rounded-3xl p-6 sm:p-8 relative shadow-2xl" id="modalContent">
+      <button type="button" onclick="closeProfileModal()" aria-label="Tutup" class="absolute top-5 right-5 text-zinc-400 hover:text-white bg-zinc-800/60 hover:bg-zinc-800 w-8 h-8 rounded-full flex items-center justify-center transition">✕</button>
+
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-2 bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full text-xs font-mono">
+          <span>// Behind The Screen</span>
+        </div>
+
+        <h3 id="profileModalTitle" class="text-2xl font-bold text-white">Fathih Fathin Azukhruf</h3>
+
+        <div class="space-y-3 text-sm text-zinc-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+          <p>Halo! Selain sibuk ngulik konfigurasi jaringan komputer dan routing router di sekolah, gw punya ketertarikan mendalam di dunia multimedia, videografi, dan live broadcasting.</p>
+          <p>Bagi gw, teknologi jaringan dan seni visual itu punya pola yang mirip: <strong class="text-white">keduanya butuh presisi, alur yang jelas, dan kreativitas</strong> biar hasilnya maksimal pas dieksekusi di lapangan.</p>
+          <p>Mulai dari megang tata suara (audio mixer), ngurusin OBS Studio buat siaran langsung acara sekolah, sampai nyusun script film dan portofolio digital kayak gini—semuanya dilakuin buat terus nambah skill dan pengalaman nyata.</p>
+        </div>
+
+        <div class="pt-4 border-t border-zinc-800 flex justify-end">
+          <button type="button" onclick="closeProfileModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-5 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/20">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT MODAL INTERACTION -->
+  <script>
+    const modal = document.getElementById('profileModal');
+
+    function openProfileModal() {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden'; // kunci scroll halaman di belakang modal
+    }
+
+    function closeProfileModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // Tutup modal kalau klik area gelap di luar kotak modal
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProfileModal();
+    });
+
+    // Tutup modal dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeProfileModal();
+    });
+  </script>
+
+</body>
+</html>
