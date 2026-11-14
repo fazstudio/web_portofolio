@@ -1,24 +1,57 @@
-/* style.css - External Styling */
+/* style.css - External Styling
+   Arah visual: editorial / grounded. Obsidian hangat + putih tulang, garis 1px,
+   tipografi sebagai elemen utama. */
+
+/* ===== Token ===== */
+:root {
+  --bg: #0b0b0a;
+  --surface: #11110f;
+  --surface-2: #171715;
+  --line: #262521;
+  --line-strong: #3a3832;
+  --ink: #ece8df;
+  --ink-2: #b7b3a8;
+  --mute: #7f7b72;
+  --accent: #8da2ff;
+  --strap: #2b45d6;
+  --radius: 10px;
+  --hero-top: 7rem;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+}
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Schibsted Grotesk', 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* Biar anchor (#about, #skills, dst) nggak ketutup navbar melayang */
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 section[id],
 footer[id] {
   scroll-margin-top: 5rem;
 }
 
-/* ===== Animasi Opening Halaman =====
-   PENTING: pakai fill-mode "backwards", BUKAN "forwards".
-   "forwards" membuat transform: translateY(0) menempel permanen di <body>,
-   dan itu mengubah body jadi containing block untuk semua elemen position:fixed
-   (navbar & modal jadi ikut ter-scroll / salah posisi). */
+/* ===== Animasi Opening Halaman ===== */
 @keyframes introFade {
   0%   { opacity: 0; transform: translateY(15px); }
   100% { opacity: 1; transform: translateY(0); }
@@ -35,26 +68,23 @@ footer[id] {
 }
 
 .ant-divider {
-  background-image: linear-gradient(90deg, #3b82f6 50%, transparent 50%);
+  background-image: linear-gradient(90deg, var(--line-strong) 50%, transparent 50%);
   background-size: 15px 2px;
   background-repeat: repeat-x;
   height: 1px;
   width: 100%;
-  opacity: 0.4;
+  opacity: 0.9;
 }
 
 .ant-divider-anim {
   animation: marchingAnts 1.2s linear infinite;
 }
 
-/* ===== ANIMASI SCROLL-DRIVEN =====
-   Membuka saat scroll ke bawah, menutup lagi saat scroll ke atas.
-   Dibungkus @supports supaya browser yang belum mendukung (Firefox/Safari lama)
-   tetap menampilkan konten normal, bukan transparan. */
+/* ===== ANIMASI SCROLL-DRIVEN ===== */
 @keyframes unfoldEffect {
   0% {
     opacity: 0;
-    transform: translateY(120px) scale(0.85);
+    transform: translateY(45px) scale(0.94);
   }
   100% {
     opacity: 1;
@@ -62,24 +92,690 @@ footer[id] {
   }
 }
 
+@media (min-width: 768px) {
+  @keyframes unfoldEffect {
+    0% {
+      opacity: 0;
+      transform: translateY(100px) scale(0.88);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
 @supports (animation-timeline: view()) {
   .scroll-unfold {
     animation: unfoldEffect linear both;
     animation-timeline: view();
-    /* Selesai di "entry 80%" (bukan "cover 50%") supaya section paling bawah
-       (footer) tetap bisa terbuka penuh saat halaman sudah mentok di dasar. */
-    animation-range: entry 5% entry 80%;
+    animation-range: entry 5% entry 75%;
   }
 }
 
-/* ===== MODAL PROFIL =====
-   Dikontrol lewat class .is-open (diatur dari JS), jadi nggak perlu
-   hack !important atau display:none manual lagi. */
+/* ===== NAVBAR MELAYANG ===== */
+.nav-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.35rem 0.45rem 0.35rem 0.35rem;
+  background: rgba(17, 17, 15, 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--mute);
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 480px) {
+  .nav-pill {
+    gap: 0.25rem;
+    padding: 0.4rem 0.5rem 0.4rem 0.4rem;
+  }
+}
+
+.nav-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-right: 0.25rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.1);
+  background: #fff;
+}
+
+.nav-link {
+  padding: 0.35rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+@media (min-width: 480px) {
+  .nav-link {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8125rem;
+  }
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background: rgba(236, 232, 223, 0.07);
+}
+
+.nav-link--active {
+  color: var(--ink);
+}
+
+/* ===== TOMBOL ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-solid:hover {
+  background: #fff;
+}
+
+.btn-line {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-line:hover {
+  border-color: var(--mute);
+  background: var(--surface);
+}
+
+/* ===== HERO ===== */
+.hero {
+  max-width: 72rem;
+  margin: 0 auto;
+  /* Di mobile padding-top 0 supaya panggung 3D mulai persis dari tepi atas layar */
+  padding: 0 1.25rem 3.5rem;
+}
+
+.hero-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Di mobile, panggung ID card 3D ditaruh PALING ATAS layar penuh (100svh) */
+.hero-stage {
+  order: -1;
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  min-height: 36rem;
+  /* Full-bleed ke kiri-kanan layar HP */
+  margin: 0 -1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-stage canvas {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.hero-stage.is-3d canvas {
+  display: block;
+}
+
+.stage-hint {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  z-index: 3;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.hero-stage.is-3d .stage-hint {
+  display: flex;
+}
+
+.stage-hint p {
+  font-size: 0.72rem;
+  color: var(--mute);
+}
+
+.stage-hint button {
+  pointer-events: auto;
+  padding: 0.42rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: rgba(17, 17, 15, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.stage-hint button:active {
+  transform: scale(0.95);
+}
+
+.stage-hint button:hover {
+  border-color: var(--mute);
+}
+
+/* Indikator scroll ke bawah (khusus tampil di HP di bawah tombol Putar Kartu) */
+.mobile-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  font-size: 0.68rem;
+  color: var(--mute);
+  opacity: 0.85;
+  animation: cueBounce 2s ease-in-out infinite;
+}
+
+@keyframes cueBounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+  padding-top: 1rem;
+}
+
+.status-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: statusBlink 2.6s ease-in-out infinite;
+}
+
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 8vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  max-width: 14ch;
+}
+
+.hero-lead {
+  max-width: 34rem;
+  font-size: 0.975rem;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+
+.hero-lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+@media (max-width: 420px) {
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  max-width: 34rem;
+}
+
+.byline-photo {
+  width: 4.25rem;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.byline-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.byline-role {
+  font-size: 0.75rem;
+  color: var(--mute);
+}
+
+.byline-name {
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Kartu statis fallback */
+.lanyard-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-stage.is-3d .lanyard-fallback {
+  display: none;
+}
+
+.id-static-strap {
+  width: 14px;
+  height: 5rem;
+  background: var(--strap);
+}
+
+.id-static-card {
+  width: 14.5rem;
+  aspect-ratio: 0.625;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--bg);
+  transform: rotate(-2deg);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.id-static-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: #6f6b62;
+}
+
+.id-static-mono {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+
+.id-static-photo {
+  flex: 1;
+  min-height: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.id-static-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.id-static-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.id-static-role {
+  font-size: 0.6875rem;
+  color: #6f6b62;
+}
+
+/* ===== DESKTOP LAYOUT (>= 1024px) ===== */
+@media (min-width: 1024px) {
+  .hero {
+    padding: var(--hero-top) 1.5rem 4rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2.5rem;
+    min-height: calc(100svh - var(--hero-top) - 4rem);
+  }
+
+  .hero-copy {
+    grid-column: span 7;
+    padding-top: 0;
+    gap: 1.75rem;
+  }
+
+  .hero-stage {
+    order: 0;
+    grid-column: span 5;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .hero-stage canvas {
+    top: calc(var(--hero-top) * -1);
+    height: calc(100% + var(--hero-top));
+  }
+
+  .stage-hint {
+    bottom: 0.25rem;
+  }
+
+  .mobile-scroll-cue {
+    display: none;
+  }
+
+  .byline-photo {
+    width: 4.75rem;
+  }
+
+  .hero-lead {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+}
+
+/* ===== STRUKTUR SECTION ===== */
+.split {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 3rem;
+  }
+}
+
+.sec-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--mute);
+}
+
+.sec-title {
+  margin-top: 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .sec-title {
+    font-size: 1.5rem;
+  }
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.spec-grid--tools {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.spec-grid--tools > :last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
+@media (min-width: 768px) {
+  .spec-grid--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spec-grid--tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .spec-grid--tools > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .spec-grid--tools > :last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+}
+
+.spec-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  transition: background 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .spec-cell {
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+}
+
+.spec-cell:hover {
+  background: var(--surface-2);
+}
+
+.spec-cell h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .spec-cell h3 {
+    font-size: 1.0625rem;
+  }
+}
+
+.spec-cell p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+@media (min-width: 640px) {
+  .spec-cell p {
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+}
+
+.spec-foot {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: var(--mute);
+}
+
+@media (min-width: 640px) {
+  .spec-foot {
+    font-size: 0.75rem;
+  }
+}
+
+.emoji-box {
+  width: 2.35rem;
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 1.15rem;
+}
+
+.tool-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.tool-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: invert(0.92);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.65rem;
+  color: var(--ink-2);
+}
+
+@media (min-width: 640px) {
+  .tag {
+    font-size: 0.6875rem;
+    padding: 0.18rem 0.6rem;
+  }
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot, var(--accent));
+}
+
+/* ===== FOOTER ===== */
+.footer-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.footer-copy {
+  max-width: 28rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.footer-legal {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: var(--mute);
+}
+
+/* ===== MODAL PROFIL ===== */
 #profileModal {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.3s ease, visibility 0.3s ease;
+  background: rgba(5, 5, 4, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 #profileModal.is-open {
@@ -91,17 +787,42 @@ footer[id] {
 #profileModal #modalContent {
   transform: scale(0.95);
   transition: transform 0.3s ease;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
 #profileModal.is-open #modalContent {
   transform: scale(1);
 }
 
-/* Hormati pengguna yang mematikan animasi di perangkatnya */
+.modal-x {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-x:hover {
+  color: var(--ink);
+  border-color: var(--mute);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-intro,
   .ant-divider-anim,
-  .scroll-unfold {
+  .scroll-unfold,
+  .status-dot,
+  .mobile-scroll-cue {
     animation: none !important;
   }
 }

@@ -13,7 +13,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['"Schibsted Grotesk"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
           }
         }
@@ -24,248 +24,296 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- External CSS Link -->
   <link rel="stylesheet" href="style.css">
-</head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen relative overflow-x-hidden selection:bg-blue-500 selection:text-white animate-intro">
 
-  <!-- Ambient Glow Background -->
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] max-w-full h-[400px] bg-blue-600/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+  <!-- Three.js + Cannon-es -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+    }
+  }
+  </script>
+
+  <!-- Generator QR -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+</head>
+<body class="min-h-screen relative overflow-x-hidden animate-intro">
 
   <!-- FLOATING NAVBAR -->
-  <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
-    <nav class="flex items-center gap-3 sm:gap-7 bg-zinc-900/80 backdrop-blur-xl px-4 sm:px-6 py-2.5 rounded-full border border-zinc-800 shadow-2xl text-xs sm:text-sm font-medium text-zinc-400 whitespace-nowrap">
-      <button type="button" onclick="openProfileModal()" aria-haspopup="dialog" aria-controls="profileModal" class="w-7 h-7 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xs hover:scale-110 transition shadow-lg shadow-blue-500/30 cursor-pointer" title="Klik untuk lihat profil singkat!">F</button>
-      <a href="#home" class="text-zinc-100 hover:text-white transition">Home</a>
-      <a href="#about" class="hover:text-white transition">About</a>
-      <a href="#skills" class="hover:text-white transition">Skills</a>
-      <a href="#projects" class="hover:text-white transition">Work</a>
-      <a href="#contact" class="hover:text-white transition">Contact</a>
+  <header class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
+    <nav class="nav-pill" aria-label="Navigasi utama">
+      <button type="button" onclick="openProfileModal()" aria-haspopup="dialog" aria-controls="profileModal" class="nav-logo" title="Klik untuk lihat profil singkat!">F</button>
+      <a href="#home" class="nav-link nav-link--active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Work</a>
+      <a href="#contact" class="nav-link">Contact</a>
     </nav>
   </header>
 
   <!-- HERO SECTION -->
-  <section id="home" class="max-w-6xl mx-auto px-6 pt-36 pb-20 min-h-screen flex items-center">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+  <section id="home" class="hero">
+    <div class="hero-grid">
 
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="relative group w-full max-w-sm">
-          <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[2.2rem] blur-xl opacity-40 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
-
-          <div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-zinc-700/80 bg-zinc-900">
-            <img src="fathih.webp" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop'" alt="Fathih Fathin" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500 opacity-95">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-transparent opacity-80"></div>
-
-            <div class="absolute bottom-4 left-4 right-4 p-2">
-              <p class="text-xs font-mono tracking-widest uppercase text-blue-400">TKJ & Multimedia</p>
-              <p class="text-sm font-bold text-white">Fathih Fathin Azukhruf</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 bg-zinc-900/90 backdrop-blur border border-zinc-800 px-3.5 py-1.5 rounded-full text-xs text-zinc-300 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+      <div class="hero-copy">
+        <div class="status-chip">
+          <span class="status-dot"></span>
           <span class="font-mono">Status: Available for opportunities</span>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-           Multimedia Systems & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Engineering Networks</span>
+        <h1 class="hero-title">
+          Multimedia Systems &amp; Engineering Networks
         </h1>
 
-        <p class="text-base sm:text-lg text-zinc-400 font-normal leading-relaxed">
-          Selamat datang di portofolio saya. Nama saya <strong class="text-zinc-200 font-semibold">Fathih Fathin Azukhruf</strong>. Saya adalah pelajar yang berfokus mendalami bidang Teknik Komputer dan Jaringan, serta memiliki ketertarikan aktif pada produksi video, manajemen siaran langsung, dan penyuntingan konten visual secara profesional.
+        <p class="hero-lead">
+          Selamat datang di portofolio saya. Nama saya <strong>Fathih Fathin Azukhruf</strong>. Saya adalah pelajar yang berfokus mendalami bidang Teknik Komputer dan Jaringan, serta memiliki ketertarikan aktif pada produksi video, manajemen siaran langsung, dan penyuntingan konten visual secara profesional.
         </p>
 
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#projects" class="inline-flex items-center gap-2 bg-blue-600 text-white font-medium text-sm px-6 py-3.5 rounded-xl hover:bg-blue-500 transition shadow-lg shadow-blue-600/20">
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-solid">
             <span>Lihat Portofolio</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
-          <a href="#contact" class="inline-flex items-center gap-2 bg-zinc-900 text-zinc-200 font-medium text-sm px-6 py-3.5 rounded-xl border border-zinc-800 hover:border-zinc-700 transition shadow-sm">
+          <a href="#contact" class="btn btn-line">
             <span>Hubungi Saya</span>
           </a>
         </div>
+
+        <figure class="byline">
+          <div class="byline-photo">
+            <img src="fathih.webp" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop'" alt="Fathih Fathin">
+          </div>
+          <figcaption>
+            <p class="byline-role font-mono">TKJ &amp; Multimedia</p>
+            <p class="byline-name">Fathih Fathin Azukhruf</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Panggung kartu ID 3D (di HP muncul 1 layar penuh paling atas) -->
+      <div class="hero-stage" id="lanyardStage">
+        <canvas id="lanyardCanvas" aria-hidden="true"></canvas>
+
+        <!-- Kartu statis (cadangan) -->
+        <div class="lanyard-fallback" role="img" aria-label="Kartu ID Fathih Fathin Azukhruf, TKJ &amp; Multimedia">
+          <div class="id-static-strap"></div>
+          <div class="id-static-card">
+            <div class="id-static-top font-mono">
+              <span class="id-static-mono">F</span>
+              <span>Portofolio 2026</span>
+            </div>
+            <div class="id-static-photo">
+              <img src="fathih.webp" alt="" onerror="this.style.display='none'">
+            </div>
+            <p class="id-static-name">Fathih Fathin<br>Azukhruf</p>
+            <p class="id-static-role font-mono">TKJ &amp; Multimedia</p>
+          </div>
+        </div>
+
+        <div class="stage-hint">
+          <p class="font-mono">Tarik, lempar, atau ketuk kartunya.</p>
+          <button type="button" id="flipCard" class="font-mono">Putar kartu</button>
+          <span class="mobile-scroll-cue font-mono">↓ Scroll untuk profil</span>
+        </div>
       </div>
 
     </div>
   </section>
 
-  <div class="max-w-6xl mx-auto px-6"><div class="ant-divider ant-divider-anim"></div></div>
+  <div class="max-w-6xl mx-auto px-5 sm:px-6"><div class="ant-divider ant-divider-anim"></div></div>
 
   <!-- ABOUT SECTION -->
-  <section id="about" class="max-w-6xl mx-auto px-6 py-20 scroll-unfold">
-    <div class="mb-10">
-      <h2 class="text-xs font-mono uppercase tracking-widest text-blue-400 mb-1">// 01. ABOUT ME</h2>
-      <p class="text-2xl font-bold text-white">Kompetensi Teknis dan Kreatif</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-zinc-900/60 backdrop-blur p-6 rounded-3xl border border-zinc-800/80 shadow-sm space-y-3 hover:border-zinc-700 transition">
-        <span class="text-2xl">💻</span>
-        <h3 class="text-lg font-bold text-white mt-2">Jaringan Komputer & Infrastruktur</h3>
-        <p class="text-sm text-zinc-400 leading-relaxed">
-          Mempelajari dasar-dasar konfigurasi jaringan, perancangan jalur kabel, manajemen perangkat keras server, dan implementasi layanan cloud penunjang produktivitas jaringan komputer.
-        </p>
+  <section id="about" class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-unfold">
+    <div class="split">
+      <div>
+        <h2 class="sec-label">// 01. ABOUT ME</h2>
+        <p class="sec-title">Kompetensi Teknis dan Kreatif</p>
       </div>
 
-      <div class="bg-zinc-900/60 backdrop-blur p-6 rounded-3xl border border-zinc-800/80 shadow-sm space-y-3 hover:border-zinc-700 transition">
-        <span class="text-2xl">🎬</span>
-        <h3 class="text-lg font-bold text-white mt-2">Multimedia & Produksi Visual</h3>
-        <p class="text-sm text-zinc-400 leading-relaxed">
-          Berpengalaman dalam pengoperasian perangkat lunak penyuntingan video serta penataan sistem penyiaran langsung (live streaming) guna mendukung kebutuhan dokumentasi dan publikasi digital.
-        </p>
+      <div class="spec-grid spec-grid--pair">
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <span class="emoji-box" aria-hidden="true">💻</span>
+            <h3>Jaringan Komputer &amp; Infrastruktur</h3>
+            <p>
+              Mempelajari dasar-dasar konfigurasi jaringan, perancangan jalur kabel, manajemen perangkat keras server, dan implementasi layanan cloud penunjang produktivitas jaringan komputer.
+            </p>
+          </div>
+        </div>
+
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <span class="emoji-box" aria-hidden="true">🎬</span>
+            <h3>Multimedia &amp; Produksi Visual</h3>
+            <p>
+              Berpengalaman dalam pengoperasian perangkat lunak penyuntingan video serta penataan sistem penyiaran langsung (live streaming) guna mendukung kebutuhan dokumentasi dan publikasi digital.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="max-w-6xl mx-auto px-6"><div class="ant-divider ant-divider-anim"></div></div>
+  <div class="max-w-6xl mx-auto px-5 sm:px-6"><div class="ant-divider ant-divider-anim"></div></div>
 
   <!-- SKILLS SECTION -->
-  <section id="skills" class="max-w-6xl mx-auto px-6 py-20 scroll-unfold">
-    <h2 class="text-xs font-mono uppercase tracking-widest text-blue-400 mb-8">// 02. TECH STACK & TOOLS</h2>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-
-      <!-- CapCut -->
-      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
-              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/capcut.svg" alt="CapCut" class="w-full h-full object-contain invert brightness-200">
-            </div>
-            <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">CapCut</span>
-          </div>
-          <h3 class="font-bold text-zinc-200 text-sm">Video Editing</h3>
-        </div>
-        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">Professional Video & Shorts</p>
+  <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-unfold">
+    <div class="split">
+      <div>
+        <h2 class="sec-label">// 02. TECH STACK &amp; TOOLS</h2>
       </div>
 
-      <!-- Lightroom -->
-      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
-              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobelightroom.svg" alt="Lightroom" class="w-full h-full object-contain" style="filter: invert(58%) sepia(88%) saturate(1478%) hue-rotate(175deg) brightness(97%) contrast(96%);">
-            </div>
-            <span class="text-xs font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Lightroom</span>
-          </div>
-          <h3 class="font-bold text-zinc-200 text-sm">Photo Editing</h3>
-        </div>
-        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">AI Color Grading & Retouch</p>
-      </div>
+      <div class="spec-grid spec-grid--tools">
 
-      <!-- OBS Studio -->
-      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
-              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/obsstudio.svg" alt="OBS Studio" class="w-full h-full object-contain invert brightness-200">
+        <!-- CapCut -->
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="tool-icon">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/capcut.svg" alt="CapCut">
+              </div>
+              <span class="tag" style="--dot:#6f8bff">CapCut</span>
             </div>
-            <span class="text-xs font-mono px-2 py-0.5 rounded bg-red-500/10 text-red-400 border border-red-500/20">OBS</span>
+            <h3>Video Editing</h3>
           </div>
-          <h3 class="font-bold text-zinc-200 text-sm">Live Broadcasting</h3>
+          <p class="spec-foot">Professional Video &amp; Shorts</p>
         </div>
-        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">Zero-lag Live Streaming</p>
-      </div>
 
-      <!-- Mikrotik -->
-      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
-              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/mikrotik.svg" alt="MikroTik" class="w-full h-full object-contain" style="filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(200deg) brightness(101%) contrast(101%);">
+        <!-- Lightroom -->
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="tool-icon">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobelightroom.svg" alt="Lightroom">
+              </div>
+              <span class="tag" style="--dot:#38bdf8">Lightroom</span>
             </div>
-            <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Mikrotik Basic</span>
+            <h3>Photo Editing</h3>
           </div>
-          <h3 class="font-bold text-zinc-200 text-sm">Network Cloud</h3>
+          <p class="spec-foot">AI Color Grading &amp; Retouch</p>
         </div>
-        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">Router & Server Setup</p>
-      </div>
 
-      <!-- Canva -->
-      <div class="bg-zinc-900/60 backdrop-blur p-5 rounded-2xl border border-zinc-800/80 shadow-sm space-y-2 hover:border-blue-500/50 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <div class="w-8 h-8 rounded-xl bg-zinc-800/90 border border-zinc-700/50 flex items-center justify-center p-1.5 shadow-sm overflow-hidden">
-              <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/canva.svg" alt="Canva" class="w-full h-full object-contain" style="filter: invert(53%) sepia(48%) saturate(928%) hue-rotate(212deg) brightness(98%) contrast(97%);">
+        <!-- OBS Studio -->
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="tool-icon">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/obsstudio.svg" alt="OBS Studio">
+              </div>
+              <span class="tag" style="--dot:#ef5b5b">OBS</span>
             </div>
-            <span class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Canva</span>
+            <h3>Live Broadcasting</h3>
           </div>
-          <h3 class="font-bold text-zinc-200 text-sm">Visual Presentation</h3>
+          <p class="spec-foot">Zero-lag Live Streaming</p>
         </div>
-        <p class="text-xs text-zinc-400 font-mono pt-2 border-t border-zinc-800">UI Layout & Creator Pro</p>
-      </div>
 
+        <!-- Mikrotik -->
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="tool-icon">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/mikrotik.svg" alt="MikroTik">
+              </div>
+              <span class="tag" style="--dot:#6f8bff">Mikrotik Basic</span>
+            </div>
+            <h3>Network Cloud</h3>
+          </div>
+          <p class="spec-foot">Router &amp; Server Setup</p>
+        </div>
+
+        <!-- Canva -->
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="tool-icon">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/canva.svg" alt="Canva">
+              </div>
+              <span class="tag" style="--dot:#818cf8">Canva</span>
+            </div>
+            <h3>Visual Presentation</h3>
+          </div>
+          <p class="spec-foot">UI Layout &amp; Creator Pro</p>
+        </div>
+
+      </div>
     </div>
   </section>
 
   <!-- PROJECTS SECTION -->
-  <section id="projects" class="max-w-6xl mx-auto px-6 py-20 scroll-unfold">
-    <div class="mb-10">
-      <h2 class="text-xs font-mono uppercase tracking-widest text-blue-400">// 03. FEATURED WORK</h2>
-      <p class="text-2xl font-bold text-white mt-1">Daftar Kegiatan & Proyek</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-      <div class="bg-zinc-900/60 backdrop-blur p-6 rounded-3xl border border-zinc-800/80 shadow-sm flex flex-col justify-between space-y-4 hover:border-zinc-700 transition">
-        <div>
-          <span class="text-xs font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full">Infrastruktur Jaringan</span>
-          <h3 class="text-lg font-bold text-white mt-3">Integrasi Kabel Jaringan & Server</h3>
-          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Penyusunan jalur komunikasi data jarak jauh menggunakan media konversi yang disesuaikan dengan kebutuhan teknis di lapangan.</p>
-        </div>
-        <div class="pt-4 border-t border-zinc-800 text-xs font-mono text-zinc-500">Perangkat: Ruijie Cloud, Perangkat LAN</div>
+  <section id="projects" class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-unfold">
+    <div class="split">
+      <div>
+        <h2 class="sec-label">// 03. FEATURED WORK</h2>
+        <p class="sec-title">Daftar Kegiatan &amp; Proyek</p>
       </div>
 
-      <div class="bg-zinc-900/60 backdrop-blur p-6 rounded-3xl border border-zinc-800/80 shadow-sm flex flex-col justify-between space-y-4 hover:border-zinc-700 transition">
-        <div>
-          <span class="text-xs font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20 px-3 py-1 rounded-full">Multimedia</span>
-          <h3 class="text-lg font-bold text-white mt-3">Pengaturan Siaran & Presentasi Visual</h3>
-          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Pengelolaan perangkat lunak siaran serta tata letak tampilan layar ganda guna mendukung kelancaran kegiatan presentasi dan acara.</p>
-        </div>
-        <div class="pt-4 border-t border-zinc-800 text-xs font-mono text-zinc-500">Perangkat: OBS Studio, Audio Mixer, Canva</div>
-      </div>
+      <div class="spec-grid spec-grid--pair">
 
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <span class="tag" style="--dot:#6f8bff">Infrastruktur Jaringan</span>
+            <h3>Integrasi Kabel Jaringan &amp; Server</h3>
+            <p>Penyusunan jalur komunikasi data jarak jauh menggunakan media konversi yang disesuaikan dengan kebutuhan teknis di lapangan.</p>
+          </div>
+          <div class="spec-foot">Perangkat: Ruijie Cloud, Perangkat LAN</div>
+        </div>
+
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <span class="tag" style="--dot:#38bdf8">Multimedia</span>
+            <h3>Pengaturan Siaran &amp; Presentasi Visual</h3>
+            <p>Pengelolaan perangkat lunak siaran serta tata letak tampilan layar ganda guna mendukung kelancaran kegiatan presentasi dan acara.</p>
+          </div>
+          <div class="spec-foot">Perangkat: OBS Studio, Audio Mixer, Canva</div>
+        </div>
+
+      </div>
     </div>
   </section>
 
-  <div class="max-w-6xl mx-auto px-6"><div class="ant-divider ant-divider-anim"></div></div>
+  <div class="max-w-6xl mx-auto px-5 sm:px-6"><div class="ant-divider ant-divider-anim"></div></div>
 
   <!-- FOOTER -->
-  <footer id="contact" class="max-w-6xl mx-auto px-6 py-20 text-center space-y-6 scroll-unfold">
-    <h2 class="text-3xl font-bold text-white">Kontak</h2>
-    <p class="text-zinc-400 max-w-md mx-auto text-sm leading-relaxed">Silakan hubungi melalui alamat surel di bawah ini untuk keperluan komunikasi profesional atau kerja sama.</p>
-    <div>
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=fathihfathin@gmail.com&su=Halo%20Fathih%2C%20Saya%20ingin%20bekerjasama" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-600 text-white font-medium text-sm px-8 py-4 rounded-xl hover:bg-blue-500 transition shadow-lg shadow-blue-600/20">
-        Kirim Surel (Gmail Web)
-      </a>
+  <footer id="contact" class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-unfold">
+    <div class="split items-end">
+      <h2 class="footer-title">Kontak</h2>
+
+      <div class="space-y-6">
+        <p class="footer-copy">Silakan hubungi melalui alamat surel di bawah ini untuk keperluan komunikasi profesional atau kerja sama.</p>
+        <div>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=fathihfathin@gmail.com&amp;su=Halo%20Fathih%2C%20Saya%20ingin%20bekerjasama" target="_blank" rel="noopener noreferrer" class="btn btn-solid" style="padding:1rem 1.75rem">
+            Kirim Surel (Gmail Web)
+          </a>
+        </div>
+      </div>
     </div>
-    <p class="text-xs font-mono text-zinc-600 pt-8">© 2026 Fathih Fathin Azukhruf. All rights reserved.</p>
+    <p class="footer-legal">© 2026 Fathih Fathin Azukhruf. All rights reserved.</p>
   </footer>
 
   <!-- MODAL PROFILE -->
-  <div id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" aria-hidden="true" class="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 backdrop-blur-md px-4">
-    <div class="bg-zinc-900 border border-zinc-800 max-w-lg w-full rounded-3xl p-6 sm:p-8 relative shadow-2xl" id="modalContent">
-      <button type="button" onclick="closeProfileModal()" aria-label="Tutup" class="absolute top-5 right-5 text-zinc-400 hover:text-white bg-zinc-800/60 hover:bg-zinc-800 w-8 h-8 rounded-full flex items-center justify-center transition">✕</button>
+  <div id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" aria-hidden="true" class="fixed inset-0 z-[99999] flex items-center justify-center px-4">
+    <div class="max-w-lg w-full p-6 sm:p-8 relative" id="modalContent">
+      <button type="button" onclick="closeProfileModal()" aria-label="Tutup" class="modal-x">✕</button>
 
       <div class="space-y-4">
-        <div class="inline-flex items-center gap-2 bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full text-xs font-mono">
-          <span>// Behind The Screen</span>
-        </div>
+        <span class="tag font-mono">// Behind The Screen</span>
 
-        <h3 id="profileModalTitle" class="text-2xl font-bold text-white">Fathih Fathin Azukhruf</h3>
+        <h3 id="profileModalTitle" class="text-2xl font-semibold tracking-tight" style="color:var(--ink)">Fathih Fathin Azukhruf</h3>
 
-        <div class="space-y-3 text-sm text-zinc-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+        <div class="space-y-3 text-sm leading-relaxed max-h-[60vh] overflow-y-auto pr-2" style="color:var(--ink-2)">
           <p>Halo! Selain sibuk ngulik konfigurasi jaringan komputer dan routing router di sekolah, gw punya ketertarikan mendalam di dunia multimedia, videografi, dan live broadcasting.</p>
-          <p>Bagi gw, teknologi jaringan dan seni visual itu punya pola yang mirip: <strong class="text-white">keduanya butuh presisi, alur yang jelas, dan kreativitas</strong> biar hasilnya maksimal pas dieksekusi di lapangan.</p>
+          <p>Bagi gw, teknologi jaringan dan seni visual itu punya pola yang mirip: <strong style="color:var(--ink)">keduanya butuh presisi, alur yang jelas, dan kreativitas</strong> biar hasilnya maksimal pas dieksekusi di lapangan.</p>
           <p>Mulai dari megang tata suara (audio mixer), ngurusin OBS Studio buat siaran langsung acara sekolah, sampai nyusun script film dan portofolio digital kayak gini—semuanya dilakuin buat terus nambah skill dan pengalaman nyata.</p>
         </div>
 
-        <div class="pt-4 border-t border-zinc-800 flex justify-end">
-          <button type="button" onclick="closeProfileModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-5 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/20">Tutup</button>
+        <div class="pt-4 flex justify-end" style="border-top:1px solid var(--line)">
+          <button type="button" onclick="closeProfileModal()" class="btn btn-solid">Tutup</button>
         </div>
       </div>
     </div>
@@ -274,17 +322,22 @@
   <!-- JAVASCRIPT MODAL INTERACTION -->
   <script>
     const modal = document.getElementById('profileModal');
+    let lastFocused = null;
 
     function openProfileModal() {
+      lastFocused = document.activeElement;
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      const closeBtn = modal.querySelector('.modal-x');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
     }
 
     function closeProfileModal() {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastFocused && lastFocused.focus) lastFocused.focus({ preventScroll: true });
     }
 
     modal.addEventListener('click', (e) => {
@@ -293,6 +346,702 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal.classList.contains('is-open')) closeProfileModal();
+    });
+  </script>
+
+  <!-- LANYARD ID CARD 3D -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import * as CANNON from 'cannon-es';
+
+    const stage   = document.getElementById('lanyardStage');
+    const canvas  = document.getElementById('lanyardCanvas');
+    const flipBtn = document.getElementById('flipCard');
+
+    const PROFILE = {
+      name1: 'Fathih Fathin',
+      name2: 'Azukhruf',
+      role:  'TKJ & Multimedia',
+      email: 'fathihfathin@gmail.com',
+      photo: 'fathih.webp',
+      year:  '2026'
+    };
+
+    const LOOK = {
+      paper:   '#ece8df',
+      ink:     '#0b0b0a',
+      mute:    '#6f6b62',
+      strap:   '#2b45d6',
+      emissive: 0.3,
+      envIntensity: 0.45,
+      keyLight: 0.8
+    };
+
+    const SANS = '"Schibsted Grotesk", Inter, system-ui, sans-serif';
+    const MONO = '"JetBrains Mono", ui-monospace, monospace';
+
+    const CARD_W = 2, CARD_H = 3.2, CARD_T = 0.05, CARD_R = 0.14;
+    const SEGMENTS = 3, SEG_LEN = 0.85;
+    const CLIP_DROP = 0.55;
+    const PIVOT_Y = CARD_H / 2 + CLIP_DROP;
+    const ANCHOR_Y = 3.6;
+    const FOV = 22;
+    const TEX_W = 1024, TEX_H = 1638;
+    const STRAP_W = 0.26, STRAP_REPEAT = 2.08, STRAP_N = 48;
+
+    async function init() {
+      if (!stage || !canvas) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch (err) {
+        console.warn('[lanyard] WebGL tidak tersedia, memakai kartu statis.', err);
+        return;
+      }
+
+      stage.classList.add('is-3d');
+
+      const coarse = window.matchMedia('(pointer: coarse)').matches;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2));
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+
+      let currentViewH = 7.5;
+      function updateCameraFrustum(w, h) {
+        const isMobile = window.innerWidth < 1024;
+        currentViewH = isMobile ? 8.3 : 7.5;
+        const camDist = (currentViewH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+        // Di mobile, geser titik tengah kamera sedikit ke bawah agar kartu tidak nabrak navbar atas dan hint bawah
+        const offsetY = isMobile ? 0.15 : 0.25;
+        camera.position.set(0, ANCHOR_Y + offsetY - currentViewH / 2, camDist);
+        camera.lookAt(0, camera.position.y, 0);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        return currentViewH * camera.aspect;
+      }
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      const key = new THREE.DirectionalLight(0xffffff, LOOK.keyLight);
+      key.position.set(3, 5, 6);
+      scene.add(key);
+
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+      /* =============================================================
+         TEKSTUR KARTU
+         ============================================================= */
+      function ctxRoundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function makeCanvas(w, h) {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        return c;
+      }
+
+      function makeTexture(c) {
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxAniso;
+        return t;
+      }
+
+      const frontCanvas = makeCanvas(TEX_W, TEX_H);
+      const backCanvas  = makeCanvas(TEX_W, TEX_H);
+      const strapCanvas = makeCanvas(128, 1024);
+      const frontTex = makeTexture(frontCanvas);
+      const backTex  = makeTexture(backCanvas);
+      const strapTex = makeTexture(strapCanvas);
+      strapTex.wrapT = THREE.RepeatWrapping;
+
+      function drawPhotoCover(ctx, img, x, y, w, h) {
+        const s = Math.max(w / img.width, h / img.height);
+        const dw = img.width * s, dh = img.height * s;
+        ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) * 0.3, dw, dh);
+      }
+
+      function drawFront(photo) {
+        const ctx = frontCanvas.getContext('2d');
+        const W = TEX_W, H = TEX_H, P = 56;
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = LOOK.paper;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = LOOK.ink;
+        ctx.beginPath(); ctx.arc(P + 30, P + 30, 30, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = LOOK.paper;
+        ctx.font = `700 34px ${SANS}`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('F', P + 30, P + 32);
+        ctx.fillStyle = LOOK.mute;
+        ctx.font = `500 26px ${MONO}`;
+        ctx.textAlign = 'right';
+        ctx.fillText('Portofolio ' + PROFILE.year, W - P, P + 31);
+
+        const px = P, py = 150, pw = W - P * 2, ph = 840;
+        const paintPhoto = (img) => {
+          ctx.save();
+          ctxRoundRect(ctx, px, py, pw, ph, 28);
+          ctx.clip();
+          ctx.fillStyle = LOOK.ink;
+          ctx.fillRect(px, py, pw, ph);
+          if (img) {
+            drawPhotoCover(ctx, img, px, py, pw, ph);
+          } else {
+            ctx.fillStyle = LOOK.paper;
+            ctx.font = `700 260px ${SANS}`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('FF', px + pw / 2, py + ph / 2 + 10);
+          }
+          ctx.restore();
+        };
+        paintPhoto(photo);
+
+        if (photo) {
+          try { ctx.getImageData(0, 0, 1, 1); }
+          catch (e) {
+            paintPhoto(null);
+          }
+        }
+
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = LOOK.ink;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '-3px';
+        ctx.font = `700 100px ${SANS}`;
+        ctx.fillText(PROFILE.name1, P, 1110);
+        ctx.fillText(PROFILE.name2, P, 1210);
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+        ctx.fillStyle = LOOK.mute;
+        ctx.font = `500 32px ${MONO}`;
+        ctx.fillText(PROFILE.role, P, 1280);
+
+        ctx.fillStyle = 'rgba(11,11,10,0.18)';
+        ctx.fillRect(P, 1330, W - P * 2, 2);
+
+        let seed = 0;
+        for (const ch of PROFILE.name1 + PROFILE.name2) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+        const rand = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+        ctx.fillStyle = LOOK.ink;
+        let bx = P;
+        while (bx < W - P - 12) {
+          const bw = 3 + Math.floor(rand() * 4) * 2;
+          ctx.fillRect(bx, 1375, Math.min(bw, W - P - bx), 130);
+          bx += bw + 3 + Math.floor(rand() * 3) * 3;
+        }
+
+        ctx.fillStyle = LOOK.mute;
+        ctx.font = `500 25px ${MONO}`;
+        ctx.textAlign = 'left';
+        ctx.fillText(PROFILE.email, P, 1578);
+
+        frontTex.needsUpdate = true;
+      }
+
+      function qrTarget() {
+        return /^https?:/.test(location.protocol)
+          ? location.href.split('#')[0]
+          : 'mailto:' + PROFILE.email;
+      }
+
+      function drawQR(ctx, x, y, size, text) {
+        ctx.fillStyle = LOOK.ink;
+        try {
+          if (typeof window.qrcode !== 'function') throw new Error('qrcode-generator belum tersedia');
+          const qr = window.qrcode(0, 'M');
+          qr.addData(text);
+          qr.make();
+          const n = qr.getModuleCount();
+          const m = size / n;
+          for (let r = 0; r < n; r++)
+            for (let c = 0; c < n; c++)
+              if (qr.isDark(r, c)) ctx.fillRect(x + c * m, y + r * m, m + 0.6, m + 0.6);
+          return;
+        } catch (e) {
+          const n = 25, m = size / n;
+          let s = 7;
+          const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+          const finder = (fx, fy) => {
+            ctx.fillStyle = LOOK.ink;
+            ctx.fillRect(x + fx * m, y + fy * m, 7 * m, 7 * m);
+            ctx.fillStyle = LOOK.paper;
+            ctx.fillRect(x + (fx + 1) * m, y + (fy + 1) * m, 5 * m, 5 * m);
+            ctx.fillStyle = LOOK.ink;
+            ctx.fillRect(x + (fx + 2) * m, y + (fy + 2) * m, 3 * m, 3 * m);
+          };
+          for (let r = 0; r < n; r++)
+            for (let c = 0; c < n; c++) {
+              const inFinder = (r < 8 && (c < 8 || c > n - 9)) || (r > n - 9 && c < 8);
+              if (!inFinder && rnd() > 0.52) ctx.fillRect(x + c * m, y + r * m, m + 0.6, m + 0.6);
+            }
+          finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+        }
+      }
+
+      function drawBack() {
+        const ctx = backCanvas.getContext('2d');
+        const W = TEX_W, H = TEX_H, P = 56;
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.fillStyle = '#0e0e0d';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(236,232,223,0.07)';
+        ctx.lineWidth = 2;
+        for (let i = 1; i <= 9; i++) {
+          ctx.beginPath();
+          ctx.arc(W - 40, H + 40, i * 110, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(236,232,223,0.16)';
+        ctx.lineWidth = 2;
+        ctxRoundRect(ctx, 36, 36, W - 72, H - 72, 44);
+        ctx.stroke();
+
+        ctx.fillStyle = LOOK.paper;
+        ctx.beginPath(); ctx.arc(P + 40, P + 50, 30, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = LOOK.ink;
+        ctx.font = `700 34px ${SANS}`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('F', P + 40, P + 52);
+        ctx.fillStyle = '#8d897f';
+        ctx.font = `500 26px ${MONO}`;
+        ctx.textAlign = 'right';
+        ctx.fillText('Portofolio ' + PROFILE.year, W - P - 40, P + 51);
+
+        const qs = 620, qx = (W - qs) / 2, qy = 300;
+        ctx.fillStyle = LOOK.paper;
+        ctxRoundRect(ctx, qx, qy, qs, qs, 34);
+        ctx.fill();
+        drawQR(ctx, qx + 44, qy + 44, qs - 88, qrTarget());
+
+        const isWeb = /^https?:/.test(location.protocol);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = LOOK.paper;
+        ctx.font = `600 44px ${SANS}`;
+        ctx.fillText(isWeb ? 'Pindai untuk buka portofolio' : 'Pindai untuk kirim surel', W / 2, qy + qs + 100);
+        ctx.fillStyle = '#8d897f';
+        ctx.font = `500 26px ${MONO}`;
+        ctx.fillText(isWeb ? location.host : PROFILE.email, W / 2, qy + qs + 150);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#8d897f';
+        ctx.font = `500 25px ${MONO}`;
+        ctx.fillText(PROFILE.email, P + 40, H - P - 28);
+
+        backTex.needsUpdate = true;
+      }
+
+      function drawStrap() {
+        const ctx = strapCanvas.getContext('2d');
+        const w = strapCanvas.width, h = strapCanvas.height;
+        ctx.fillStyle = LOOK.strap;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        for (let y = 0; y < h; y += 4) ctx.fillRect(0, y, w, 1);
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.fillRect(0, 0, 6, h);
+        ctx.fillRect(w - 6, 0, 6, h);
+
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `700 40px ${SANS}`;
+        ctx.fillText('FATHIH FATHIN  •  TKJ & MULTIMEDIA', 0, 2);
+        ctx.restore();
+
+        strapTex.needsUpdate = true;
+      }
+
+      function paintAll(photo) {
+        drawFront(photo);
+        drawBack();
+        drawStrap();
+      }
+
+      function loadImage(src) {
+        return new Promise((resolve) => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = src;
+        });
+      }
+
+      paintAll(null);
+
+      /* =============================================================
+         MODEL 3D KARTU
+         ============================================================= */
+      function addRoundedRect(path, x, y, w, h, r) {
+        path.moveTo(x + r, y);
+        path.lineTo(x + w - r, y);
+        path.quadraticCurveTo(x + w, y, x + w, y + r);
+        path.lineTo(x + w, y + h - r);
+        path.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        path.lineTo(x + r, y + h);
+        path.quadraticCurveTo(x, y + h, x, y + h - r);
+        path.lineTo(x, y + r);
+        path.quadraticCurveTo(x, y, x + r, y);
+      }
+
+      const SLOT_Y = CARD_H / 2 - 0.3;
+      const cardShape = new THREE.Shape();
+      addRoundedRect(cardShape, -CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, CARD_R);
+      const slot = new THREE.Path();
+      addRoundedRect(slot, -0.31, SLOT_Y - 0.065, 0.62, 0.13, 0.065);
+      cardShape.holes.push(slot);
+
+      function remapUV(geo) {
+        const pos = geo.attributes.position;
+        const uv = new Float32Array(pos.count * 2);
+        for (let i = 0; i < pos.count; i++) {
+          uv[i * 2]     = (pos.getX(i) + CARD_W / 2) / CARD_W;
+          uv[i * 2 + 1] = (pos.getY(i) + CARD_H / 2) / CARD_H;
+        }
+        geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        return geo;
+      }
+
+      const faceMat = (map) => new THREE.MeshPhysicalMaterial({
+        map,
+        emissiveMap: map,
+        emissive: 0xffffff,
+        emissiveIntensity: LOOK.emissive,
+        roughness: 0.38,
+        metalness: 0,
+        clearcoat: 0.8,
+        clearcoatRoughness: 0.18,
+        envMapIntensity: LOOK.envIntensity
+      });
+
+      const cardGroup = new THREE.Group();
+
+      const edgeGeo = new THREE.ExtrudeGeometry(cardShape, { depth: CARD_T, bevelEnabled: false, curveSegments: 12 });
+      edgeGeo.translate(0, 0, -CARD_T / 2);
+      cardGroup.add(new THREE.Mesh(edgeGeo, new THREE.MeshStandardMaterial({ color: 0xd9d5cc, roughness: 0.6, envMapIntensity: LOOK.envIntensity })));
+
+      const front = new THREE.Mesh(remapUV(new THREE.ShapeGeometry(cardShape, 12)), faceMat(frontTex));
+      front.position.z = CARD_T / 2 + 0.0008;
+      cardGroup.add(front);
+
+      const back = new THREE.Mesh(remapUV(new THREE.ShapeGeometry(cardShape, 12)), faceMat(backTex));
+      back.position.z = -CARD_T / 2 - 0.0008;
+      back.rotation.y = Math.PI;
+      cardGroup.add(back);
+
+      const metal = new THREE.MeshStandardMaterial({ color: 0xcfcfcf, metalness: 1, roughness: 0.28, envMapIntensity: 1 });
+
+      const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.3, 0.09), metal);
+      buckle.position.set(0, PIVOT_Y - 0.14, 0);
+      cardGroup.add(buckle);
+
+      const ringA = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.03, 12, 32), metal);
+      ringA.position.set(0, CARD_H / 2 + 0.16, 0);
+      cardGroup.add(ringA);
+
+      const ringB = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.03, 12, 32), metal);
+      ringB.rotation.y = Math.PI / 2;
+      ringB.position.set(0, CARD_H / 2 - 0.08, 0);
+      cardGroup.add(ringB);
+
+      scene.add(cardGroup);
+
+      /* ---------- Tali ---------- */
+      const strapGeo = new THREE.BufferGeometry();
+      const sPos = new Float32Array(STRAP_N * 2 * 3);
+      const sUv  = new Float32Array(STRAP_N * 2 * 2);
+      const sNor = new Float32Array(STRAP_N * 2 * 3);
+      for (let i = 0; i < STRAP_N * 2; i++) sNor[i * 3 + 2] = 1;
+      const sIdx = [];
+      for (let i = 0; i < STRAP_N - 1; i++) {
+        const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+        sIdx.push(a, b, c, b, d, c);
+      }
+      strapGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+      strapGeo.setAttribute('uv', new THREE.BufferAttribute(sUv, 2));
+      strapGeo.setAttribute('normal', new THREE.BufferAttribute(sNor, 3));
+      strapGeo.setIndex(sIdx);
+      const strapMesh = new THREE.Mesh(strapGeo, new THREE.MeshStandardMaterial({
+        map: strapTex, roughness: 0.78, metalness: 0, side: THREE.DoubleSide, envMapIntensity: LOOK.envIntensity
+      }));
+      strapMesh.frustumCulled = false;
+      scene.add(strapMesh);
+
+      /* =============================================================
+         FISIKA
+         ============================================================= */
+      const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -32, 0) });
+      world.solver.iterations = 24;
+      const NO_COLLIDE = { collisionFilterGroup: 0, collisionFilterMask: 0 };
+
+      const anchor = new CANNON.Body({ mass: 0, position: new CANNON.Vec3(0, ANCHOR_Y, 0), ...NO_COLLIDE });
+      world.addBody(anchor);
+
+      const a0 = 0.55;
+      const dir = { x: Math.sin(a0), y: -Math.cos(a0) };
+      const links = [anchor];
+      for (let i = 1; i <= SEGMENTS; i++) {
+        const b = new CANNON.Body({
+          mass: 0.5,
+          shape: new CANNON.Sphere(0.1),
+          linearDamping: 0.25,
+          angularDamping: 0.9,
+          position: new CANNON.Vec3(dir.x * SEG_LEN * i, ANCHOR_Y + dir.y * SEG_LEN * i, 0),
+          ...NO_COLLIDE
+        });
+        world.addBody(b);
+        world.addConstraint(new CANNON.DistanceConstraint(links[i - 1], b, SEG_LEN));
+        links.push(b);
+      }
+      const lastLink = links[SEGMENTS];
+
+      const card = new CANNON.Body({
+        mass: 2.5,
+        shape: new CANNON.Box(new CANNON.Vec3(CARD_W / 2, CARD_H / 2, 0.06)),
+        linearDamping: 0.12,
+        angularDamping: 0.55,
+        position: new CANNON.Vec3(lastLink.position.x + dir.x * PIVOT_Y, lastLink.position.y + dir.y * PIVOT_Y, 0),
+        ...NO_COLLIDE
+      });
+      card.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 0, 1), a0);
+      world.addBody(card);
+      world.addConstraint(new CANNON.PointToPointConstraint(lastLink, new CANNON.Vec3(0, 0, 0), card, new CANNON.Vec3(0, PIVOT_Y, 0)));
+
+      const mouseBody = new CANNON.Body({ mass: 0, type: CANNON.Body.KINEMATIC, ...NO_COLLIDE });
+      world.addBody(mouseBody);
+      let dragConstraint = null;
+
+      const dynamicBodies = [...links.slice(1), card];
+      const AXIS_X = new CANNON.Vec3(1, 0, 0);
+      const tmpV = new CANNON.Vec3();
+      const ALIGN = 9;
+
+      let viewW = 7.5 * 0.7;
+      const limitX = () => Math.max(0.5, viewW / 2 - CARD_W / 2 + 0.15);
+
+      world.addEventListener('preStep', () => {
+        for (const b of dynamicBodies) b.force.z -= b.position.z * 60 * b.mass;
+        card.quaternion.vmult(AXIS_X, tmpV);
+        const th = Math.atan2(-tmpV.z, tmpV.x);
+        card.torque.y -= ALIGN * Math.sin(2 * th);
+      });
+
+      world.addEventListener('postStep', () => {
+        const lim = limitX();
+        if (card.position.x > lim)  { card.position.x = lim;  if (card.velocity.x > 0) card.velocity.x *= -0.25; }
+        if (card.position.x < -lim) { card.position.x = -lim; if (card.velocity.x < 0) card.velocity.x *= -0.25; }
+      });
+
+      function flip(direction) {
+        const d = direction || (Math.random() < 0.5 ? -1 : 1);
+        card.angularVelocity.y += d * 11;
+        card.wakeUp();
+      }
+      flipBtn?.addEventListener('click', () => flip());
+
+      /* =============================================================
+         INTERAKSI
+         ============================================================= */
+      const raycaster = new THREE.Raycaster();
+      const ndc = new THREE.Vector2();
+      const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+      const target = new THREE.Vector3();
+
+      function setNDC(e) {
+        const r = canvas.getBoundingClientRect();
+        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        raycaster.setFromCamera(ndc, camera);
+      }
+
+      function pick(e) {
+        setNDC(e);
+        return raycaster.intersectObject(cardGroup, true)[0] || null;
+      }
+
+      let dragging = false, downX = 0, downY = 0, downT = 0, lastX = 0, lastT = 0, speedX = 0;
+
+      function dragTo(e) {
+        setNDC(e);
+        if (!raycaster.ray.intersectPlane(dragPlane, target)) return;
+        const lim = viewW / 2 - 0.25;
+        target.x = THREE.MathUtils.clamp(target.x, -lim, lim);
+        target.y = Math.min(target.y, ANCHOR_Y);
+        mouseBody.position.set(target.x, target.y, target.z);
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const hit = pick(e);
+        if (!hit) return;
+
+        dragPlane.constant = -hit.point.z;
+        const local = new CANNON.Vec3();
+        card.pointToLocalFrame(new CANNON.Vec3(hit.point.x, hit.point.y, hit.point.z), local);
+        mouseBody.position.set(hit.point.x, hit.point.y, hit.point.z);
+        dragConstraint = new CANNON.PointToPointConstraint(mouseBody, new CANNON.Vec3(0, 0, 0), card, local, 900);
+        world.addConstraint(dragConstraint);
+        card.wakeUp();
+
+        dragging = true;
+        canvas.style.touchAction = 'none';
+        downX = lastX = e.clientX; downY = e.clientY;
+        downT = lastT = e.timeStamp;
+        speedX = 0;
+        canvas.style.cursor = 'grabbing';
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (dragging) {
+          dragTo(e);
+          const dt = Math.max(1, e.timeStamp - lastT);
+          speedX = speedX * 0.5 + ((e.clientX - lastX) / dt) * 0.5;
+          lastX = e.clientX; lastT = e.timeStamp;
+        } else if (e.pointerType === 'mouse') {
+          canvas.style.cursor = pick(e) ? 'grab' : 'default';
+        }
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        canvas.style.touchAction = 'pan-y';
+        if (dragConstraint) { world.removeConstraint(dragConstraint); dragConstraint = null; }
+        canvas.style.cursor = 'default';
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+        if (moved < 8 && e.timeStamp - downT < 380) {
+          flip();
+        } else if (Math.abs(speedX) > 0.7) {
+          card.angularVelocity.y += THREE.MathUtils.clamp(speedX * 0.95, -12, 12);
+        }
+      }
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      canvas.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (t && pick(t)) e.preventDefault();
+      }, { passive: false });
+
+      /* =============================================================
+         RENDER LOOP
+         ============================================================= */
+      const strapCurvePts = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+      const strapCurve = new THREE.CatmullRomCurve3(strapCurvePts, false, 'centripetal');
+      const pivotLocal = new CANNON.Vec3(0, PIVOT_Y, 0);
+      const pivotWorld = new CANNON.Vec3();
+      const hw = STRAP_W / 2;
+
+      function updateStrap() {
+        strapCurvePts[0].set(anchor.position.x, anchor.position.y + 3.2, 0);
+        strapCurvePts[1].set(anchor.position.x, anchor.position.y, 0);
+        strapCurvePts[2].set(links[1].position.x, links[1].position.y, links[1].position.z * 0.5);
+        strapCurvePts[3].set(links[2].position.x, links[2].position.y, links[2].position.z * 0.5);
+        card.pointToWorldFrame(pivotLocal, pivotWorld);
+        strapCurvePts[4].set(pivotWorld.x, pivotWorld.y, pivotWorld.z * 0.5);
+
+        const pts = strapCurve.getPoints(STRAP_N - 1);
+        let dist = 0;
+        for (let i = 0; i < STRAP_N; i++) {
+          const p = pts[i];
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(STRAP_N - 1, i + 1)];
+          let tx = p1.x - p0.x, ty = p1.y - p0.y;
+          const len = Math.hypot(tx, ty) || 1;
+          tx /= len; ty /= len;
+          const sx = ty, sy = -tx;
+          if (i > 0) dist += pts[i].distanceTo(pts[i - 1]);
+          const v = dist / STRAP_REPEAT;
+          const o = i * 6;
+          sPos[o]     = p.x - sx * hw; sPos[o + 1] = p.y - sy * hw; sPos[o + 2] = p.z;
+          sPos[o + 3] = p.x + sx * hw; sPos[o + 4] = p.y + sy * hw; sPos[o + 5] = p.z;
+          const u = i * 4;
+          sUv[u] = 0; sUv[u + 1] = v;
+          sUv[u + 2] = 1; sUv[u + 3] = v;
+        }
+        strapGeo.attributes.position.needsUpdate = true;
+        strapGeo.attributes.uv.needsUpdate = true;
+      }
+
+      function resize() {
+        const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+        renderer.setSize(w, h, false);
+        viewW = updateCameraFrustum(w, h);
+      }
+      new ResizeObserver(resize).observe(canvas);
+      resize();
+
+      let running = true, raf = 0, last = performance.now();
+
+      function frame(now) {
+        if (!running) { raf = 0; return; }
+        raf = requestAnimationFrame(frame);
+        const dt = Math.min((now - last) / 1000, 1 / 30);
+        last = now;
+
+        world.step(1 / 120, dt, 5);
+
+        cardGroup.position.copy(card.position);
+        cardGroup.quaternion.copy(card.quaternion);
+        updateStrap();
+        renderer.render(scene, camera);
+      }
+
+      function setRunning(on) {
+        if (on === running && raf) return;
+        running = on;
+        if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+      }
+
+      let inView = true;
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        setRunning(inView && !document.hidden);
+      }).observe(stage);
+      document.addEventListener('visibilitychange', () => setRunning(inView && !document.hidden));
+
+      raf = requestAnimationFrame(frame);
+
+      const fontsReady = document.fonts
+        ? Promise.race([
+            Promise.allSettled([
+              document.fonts.load(`700 64px ${SANS}`),
+              document.fonts.load(`600 44px ${SANS}`),
+              document.fonts.load(`500 28px ${MONO}`)
+            ]),
+            new Promise((r) => setTimeout(r, 2000))
+          ])
+        : Promise.resolve();
+
+      Promise.all([fontsReady, loadImage(PROFILE.photo)]).then(([, img]) => paintAll(img));
+    }
+
+    init().catch((err) => {
+      console.warn('[lanyard] gagal menyalakan kartu 3D, kembali ke kartu statis.', err);
+      stage?.classList.remove('is-3d');
     });
   </script>
 
