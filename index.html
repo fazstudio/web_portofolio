@@ -253,26 +253,107 @@
         <p class="sec-title">Daftar Kegiatan &amp; Proyek</p>
       </div>
 
-      <div class="spec-grid spec-grid--pair">
-
-        <div class="spec-cell">
-          <div class="space-y-3">
-            <span class="tag" style="--dot:#6f8bff">Infrastruktur Jaringan</span>
-            <h3>Integrasi Kabel Jaringan &amp; Server</h3>
-            <p>Penyusunan jalur komunikasi data jarak jauh menggunakan media konversi yang disesuaikan dengan kebutuhan teknis di lapangan.</p>
-          </div>
-          <div class="spec-foot">Perangkat: Ruijie Cloud, Perangkat LAN</div>
+      <div>
+        <div class="work-filter" role="group" aria-label="Filter kategori proyek">
+          <button type="button" data-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" data-filter="tkj" aria-pressed="false">TKJ &amp; Web</button>
+          <button type="button" data-filter="media" aria-pressed="false">Multimedia &amp; Tim</button>
         </div>
 
-        <div class="spec-cell">
-          <div class="space-y-3">
-            <span class="tag" style="--dot:#38bdf8">Multimedia</span>
-            <h3>Pengaturan Siaran &amp; Presentasi Visual</h3>
-            <p>Pengelolaan perangkat lunak siaran serta tata letak tampilan layar ganda guna mendukung kelancaran kegiatan presentasi dan acara.</p>
-          </div>
-          <div class="spec-foot">Perangkat: OBS Studio, Audio Mixer, Canva</div>
-        </div>
+        <div class="spec-grid spec-grid--pair" id="projectGrid">
 
+        <article class="spec-cell" data-cat="tkj">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="tag" style="--dot:#6f8bff">TKJ &amp; Web</span>
+              <span class="card-kind font-mono">Field Project</span>
+            </div>
+            <h3>Integrasi Kabel Jaringan &amp; Manajemen Cloud</h3>
+            <p class="card-role font-mono">Role: Network &amp; Cabling Technician</p>
+            <p>Penyusunan jalur komunikasi data jarak jauh, konfigurasi router/VLAN dasar, dan monitoring jaringan menggunakan Ruijie Cloud &amp; MikroTik.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="spec-foot">Perangkat: Ruijie Cloud, MikroTik, Perangkat LAN</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-1" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-1" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="spec-cell" data-cat="tkj">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="tag" style="--dot:#6f8bff">TKJ &amp; Web</span>
+              <span class="card-kind font-mono">Solo Project</span>
+            </div>
+            <h3>Portal Manajemen Kelas &amp; Absensi Siswa</h3>
+            <p class="card-role font-mono">Role: Fullstack Web Developer</p>
+            <p>Aplikasi web pencatatan kehadiran dan manajemen data kelas dengan autentikasi dan database Firestore, di-deploy di Vercel.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="spec-foot">Stack: HTML, Tailwind CSS, JavaScript, Firebase (Auth &amp; Firestore), Vercel</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-2" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-2" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="spec-cell" data-cat="tkj">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="tag" style="--dot:#6f8bff">TKJ &amp; Web</span>
+              <span class="card-kind font-mono">Solo Project</span>
+            </div>
+            <h3>Tahsin Hub &amp; Nulikids Educational Platform</h3>
+            <p class="card-role font-mono">Role: Frontend &amp; System Architect</p>
+            <p>Web interaktif (audio sync dan lembar kerja edukasi) dengan arsitektur ringan tanpa loading berat.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="spec-foot">Stack: Vanilla JS, Firebase, Cloudinary</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-3" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-3" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="spec-cell" data-cat="media">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="tag" style="--dot:#38bdf8">Multimedia &amp; Tim</span>
+              <span class="card-kind font-mono">Team Production</span>
+            </div>
+            <h3>Sistem Siaran Langsung &amp; Tata Suara Event</h3>
+            <p class="card-role font-mono">Role: Live Stream &amp; Audio Operator</p>
+            <p>Pengelolaan multi-camera live streaming, routing audio FOH, dan tampilan layar ganda untuk kegiatan sekolah.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="spec-foot">Perangkat: OBS Studio, Yamaha MG16XU, Canon EOS 700D</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-4" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-4" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="spec-cell" data-cat="media">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="tag" style="--dot:#38bdf8">Multimedia &amp; Tim</span>
+              <span class="card-kind font-mono">Team Production</span>
+            </div>
+            <h3>Produksi Film Pendek &amp; Dokumentasi Visual</h3>
+            <p class="card-role font-mono">Role: Scriptwriter, DOP &amp; Editor</p>
+            <p>Pembuatan film pendek dan dokumentasi acara, mulai dari penyusunan naskah, pengambilan gambar, hingga color grading.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="spec-foot">Perangkat: Canon EOS 700D, CapCut, Lightroom</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-5" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-5" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+            </div>
+          </div>
+        </article>
+
+        </div>
       </div>
     </div>
   </section>
@@ -319,6 +400,42 @@
     </div>
   </div>
 
+  <!-- MODAL DOKUMENTASI PROSES -->
+  <div id="processModal" role="dialog" aria-modal="true" aria-labelledby="processTitle" aria-hidden="true" class="fixed inset-0 z-[99999] flex items-center justify-center px-4">
+    <div id="processContent" class="relative">
+      <button type="button" class="modal-x" data-process-close aria-label="Tutup">✕</button>
+
+      <div class="process-scroll" id="processScroll">
+        <header class="process-head">
+          <span class="tag font-mono" id="processCat"></span>
+          <h3 id="processTitle"></h3>
+          <p class="process-meta font-mono" id="processMeta"></p>
+        </header>
+
+        <section>
+          <h4 class="process-h font-mono">// Tantangan Lapangan</h4>
+          <p class="process-text" id="processChallenge"></p>
+        </section>
+
+        <section>
+          <h4 class="process-h font-mono">// Langkah Eksekusi</h4>
+          <ol class="process-steps" id="processSolution"></ol>
+        </section>
+
+        <section>
+          <h4 class="process-h font-mono">// Dokumentasi</h4>
+          <div class="process-gallery" id="processGallery"></div>
+        </section>
+      </div>
+
+      <div class="process-foot">
+        <a href="#" id="processLink" class="btn btn-solid btn-sm" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+        <button type="button" class="btn btn-line btn-sm" data-process-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+
   <!-- JAVASCRIPT MODAL INTERACTION -->
   <script>
     const modal = document.getElementById('profileModal');
@@ -348,6 +465,236 @@
       if (e.key === 'Escape' && modal.classList.contains('is-open')) closeProfileModal();
     });
   </script>
+
+  <!-- DATA DOKUMENTASI PROSES (edit di sini) -->
+  <script>
+    /* Cara edit:
+       - gallery.src      : path foto lokal (taruh file di folder docs/), rasio terbaik 16:9
+       - gallery.caption  : keterangan teknis di bawah foto
+       - externalLink     : link hasil jadi / demo / YouTube / Drive ('' = tombol dinonaktifkan)
+       - Teks di bawah ini masih draf; ganti dengan cerita & tahun sebenarnya. */
+    const PROJECT_DOCS = {
+      'project-1': {
+        title: 'Integrasi Kabel Jaringan & Manajemen Cloud',
+        role: 'Network & Cabling Technician',
+        year: '2026',
+        challenge: 'Titik jaringan berada berjauhan sehingga jalur data harus disusun rapi dan stabil, sementara perangkat perlu bisa dipantau tanpa harus selalu hadir di lokasi.',
+        solution: [
+          'Survei titik dan rancang jalur kabel jarak jauh sesuai kebutuhan lapangan.',
+          'Pasang dan uji kabel (crimping, tes konektivitas) sebelum perangkat dinyalakan.',
+          'Konfigurasi dasar router MikroTik dan segmentasi VLAN.',
+          'Daftarkan perangkat ke Ruijie Cloud untuk monitoring jarak jauh.'
+        ],
+        gallery: [
+          { src: 'docs/project-1-1.webp', caption: 'Penarikan jalur kabel jaringan di lokasi.' },
+          { src: 'docs/project-1-2.webp', caption: 'Konfigurasi router/VLAN melalui WinBox.' },
+          { src: 'docs/project-1-3.webp', caption: 'Dashboard monitoring Ruijie Cloud.' }
+        ],
+        externalLink: ''
+      },
+      'project-2': {
+        title: 'Portal Manajemen Kelas & Absensi Siswa',
+        role: 'Fullstack Web Developer',
+        year: '2026',
+        challenge: 'Pencatatan kehadiran manual rawan salah dan sulit direkap, sedangkan data kelas perlu dikelola dari satu tempat dan aman diakses.',
+        solution: [
+          'Rancang struktur koleksi Firestore untuk siswa, kelas, dan absensi.',
+          'Bangun antarmuka dengan HTML + Tailwind CSS dan logika JavaScript.',
+          'Pasang Firebase Auth agar hanya pengguna terdaftar yang bisa masuk.',
+          'Deploy ke Vercel lewat repository GitHub.'
+        ],
+        gallery: [
+          { src: 'web.png', caption: 'Halaman absensi siswa.' },
+          { src: 'databest.png', caption: 'Struktur data di Firestore.' }
+        ],
+        externalLink: ''
+      },
+      'project-3': {
+        title: 'Tahsin Hub & Nulikids Educational Platform',
+        role: 'Frontend & System Architect',
+        year: '2026',
+        challenge: 'Fitur audio sync dan lembar kerja harus tetap cepat dibuka di HP dengan koneksi biasa, tanpa framework berat.',
+        solution: [
+          'Pilih arsitektur Vanilla JS agar bundel tetap kecil.',
+          'Simpan data di Firebase dan simpan berkas (audio/PDF) di Cloudinary.',
+          'Sinkronkan pemutaran audio dengan tampilan teks.',
+          'Uji di perangkat mobile dan rapikan waktu muat.'
+        ],
+        gallery: [
+          { src: 'tahsin.png', caption: 'Tampilan ruang belajar Tahsin Hub.' },
+          { src: 'kids.png', caption: 'Halaman lembar kerja Nulikids.' }
+        ],
+        externalLink: ''
+      },
+      'project-4': {
+        title: 'Sistem Siaran Langsung & Tata Suara Event',
+        role: 'Live Stream & Audio Operator',
+        year: '2026',
+        challenge: 'Siaran multi-kamera harus berjalan tanpa jeda dan audio tetap bersih selama acara berlangsung, dengan layar ganda untuk presentasi.',
+        solution: [
+          'Atur scene dan sumber multi-camera di OBS Studio.',
+          'Routing audio FOH dari Yamaha MG16XU ke output siaran dan sound system.',
+          'Siapkan tampilan layar ganda untuk presentasi.',
+          'Cek ulang level audio dan koneksi sebelum acara dimulai.'
+        ],
+        gallery: [
+          { src: 'docs/project-4-1.webp', caption: 'Meja operator: OBS Studio dan Yamaha MG16XU.' },
+          { src: 'docs/project-4-2.webp', caption: 'Penataan kamera Canon EOS 700D di lokasi.' }
+        ],
+        externalLink: ''
+      },
+      'project-5': {
+        title: 'Produksi Film Pendek & Dokumentasi Visual',
+        role: 'Scriptwriter, DOP & Editor',
+        year: '2026',
+        challenge: 'Satu orang memegang tiga tahap sekaligus (naskah, pengambilan gambar, penyuntingan), sehingga alur kerja harus terstruktur agar hasil konsisten.',
+        solution: [
+          'Susun naskah dan daftar shot sebelum produksi.',
+          'Ambil gambar dengan Canon EOS 700D sesuai daftar shot.',
+          'Edit di CapCut dan lakukan color grading.',
+          'Olah foto dokumentasi di Lightroom.'
+        ],
+        gallery: [
+          { src: 'docs/project-5-1.webp', caption: 'Proses pengambilan gambar di lokasi.' },
+          { src: 'docs/project-5-2.webp', caption: 'Color grading pada timeline.' }
+        ],
+        externalLink: ''
+      }
+    };
+  </script>
+
+  <!-- JAVASCRIPT PROJECTS: FILTER + MODAL PROSES -->
+  <script>
+    (function () {
+      const grid = document.getElementById('projectGrid');
+      const filterBtns = document.querySelectorAll('.work-filter [data-filter]');
+      const cells = Array.from(grid.querySelectorAll('.spec-cell'));
+
+      /* Link "Live / Hasil" diambil dari PROJECT_DOCS; kosong = nonaktif */
+      function setExternal(a, url) {
+        if (url) {
+          a.href = url;
+          a.removeAttribute('aria-disabled');
+          a.removeAttribute('title');
+          a.classList.remove('is-disabled');
+        } else {
+          a.removeAttribute('href');
+          a.setAttribute('aria-disabled', 'true');
+          a.setAttribute('title', 'Link belum tersedia');
+          a.classList.add('is-disabled');
+        }
+      }
+      document.querySelectorAll('[data-doc-link]').forEach((a) => {
+        const d = PROJECT_DOCS[a.dataset.docLink];
+        setExternal(a, d && d.externalLink);
+      });
+
+      /* Filter kategori */
+      function applyFilter(key) {
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+        const visible = [];
+        cells.forEach((c) => {
+          const show = key === 'all' || c.dataset.cat === key;
+          c.hidden = !show;
+          c.classList.remove('is-wide');
+          if (show) visible.push(c);
+        });
+        /* jumlah ganjil: sel terakhir melebar agar tidak ada kotak kosong */
+        if (visible.length % 2 === 1 && visible.length > 1) visible[visible.length - 1].classList.add('is-wide');
+      }
+      filterBtns.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+      applyFilter('all');
+
+      /* Modal dokumentasi proses */
+      const pm = document.getElementById('processModal');
+      const el = (id) => document.getElementById(id);
+      let pmLastFocused = null;
+
+      function buildShot(item) {
+        const fig = document.createElement('figure');
+        const frame = document.createElement('div');
+        frame.className = 'process-shot';
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.alt = item.caption || '';
+        img.addEventListener('error', () => {
+          frame.classList.add('is-missing');
+          img.remove();
+          const fb = document.createElement('span');
+          fb.className = 'font-mono';
+          fb.textContent = 'Foto belum tersedia · ' + item.src;
+          frame.appendChild(fb);
+        });
+        img.src = item.src;
+        frame.appendChild(img);
+        fig.appendChild(frame);
+        if (item.caption) {
+          const cap = document.createElement('figcaption');
+          cap.className = 'font-mono';
+          cap.textContent = item.caption;
+          fig.appendChild(cap);
+        }
+        return fig;
+      }
+
+      function openProcessModal(id) {
+        const d = PROJECT_DOCS[id];
+        if (!d) return;
+        const card = grid.querySelector('[data-doc-open="' + id + '"]')?.closest('.spec-cell');
+        const tag = card && card.querySelector('.tag');
+
+        el('processCat').textContent = tag ? tag.textContent : '';
+        el('processCat').style.setProperty('--dot', tag ? getComputedStyle(tag).getPropertyValue('--dot') : '');
+        el('processTitle').textContent = d.title;
+        el('processMeta').textContent = [d.role, d.year].filter(Boolean).join(' · ');
+        el('processChallenge').textContent = d.challenge || '';
+
+        const ol = el('processSolution');
+        ol.replaceChildren();
+        (Array.isArray(d.solution) ? d.solution : [d.solution]).filter(Boolean).forEach((s) => {
+          const li = document.createElement('li');
+          li.textContent = s;
+          ol.appendChild(li);
+        });
+
+        const gal = el('processGallery');
+        gal.replaceChildren();
+        (d.gallery || []).forEach((g) => gal.appendChild(buildShot(g)));
+
+        setExternal(el('processLink'), d.externalLink);
+
+        pmLastFocused = document.activeElement;
+        el('processScroll').scrollTop = 0;
+        pm.classList.add('is-open');
+        pm.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        pm.querySelector('.modal-x').focus({ preventScroll: true });
+      }
+
+      function closeProcessModal() {
+        pm.classList.remove('is-open');
+        pm.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (pmLastFocused && pmLastFocused.focus) pmLastFocused.focus({ preventScroll: true });
+      }
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-doc-open]');
+        if (btn) openProcessModal(btn.dataset.docOpen);
+        const dead = e.target.closest('a.is-disabled');
+        if (dead) e.preventDefault();
+      });
+      pm.addEventListener('click', (e) => {
+        if (e.target === pm || e.target.closest('[data-process-close]')) closeProcessModal();
+        if (e.target.closest('a.is-disabled')) e.preventDefault();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && pm.classList.contains('is-open')) closeProcessModal();
+      });
+    })();
+  </script>
+
 
   <!-- LANYARD ID CARD 3D -->
   <script type="module">

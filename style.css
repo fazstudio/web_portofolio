@@ -826,3 +826,308 @@ footer[id] {
     animation: none !important;
   }
 }
+
+/* =====================================================================
+   FEATURED WORK: FILTER, KARTU, MODAL DOKUMENTASI PROSES
+   ===================================================================== */
+
+/* ===== Filter tab (garis tipis) ===== */
+.work-filter {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.work-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.work-filter button {
+  position: relative;
+  padding: 0.6rem 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--mute);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.work-filter button:hover {
+  color: var(--ink-2);
+}
+
+.work-filter button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.work-filter button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.work-filter button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ===== Kartu proyek ===== */
+.spec-cell[hidden] {
+  display: none;
+}
+
+.card-kind {
+  font-size: 0.7rem;
+  color: var(--mute);
+}
+
+.spec-cell .card-role {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-sm {
+  padding: 0.6rem 0.95rem;
+  font-size: 0.8125rem;
+}
+
+.btn.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+.btn.is-disabled:hover {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-solid.is-disabled:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .spec-grid--pair > .spec-cell.is-wide {
+    grid-column: span 2;
+  }
+}
+
+/* ===== Modal dokumentasi proses ===== */
+#processModal {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  background: rgba(5, 5, 4, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+#processModal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#processModal #processContent {
+  width: 100%;
+  max-width: 44rem;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+#processModal.is-open #processContent {
+  transform: scale(1);
+}
+
+.process-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.5rem 1.25rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .process-scroll {
+    padding: 2rem 2rem 2rem;
+  }
+}
+
+.process-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-right: 2.5rem;
+}
+
+.process-head h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .process-head h3 {
+    font-size: 1.6rem;
+  }
+}
+
+.process-meta {
+  font-size: 0.75rem;
+  color: var(--mute);
+}
+
+.process-h {
+  margin-bottom: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+.process-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.process-steps {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.process-steps li {
+  counter-increment: step;
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.process-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: var(--mute);
+}
+
+.process-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.process-gallery figure {
+  margin: 0;
+}
+
+.process-shot {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.process-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.process-shot.is-missing {
+  padding: 1rem;
+  border-style: dashed;
+  background: var(--surface-2);
+}
+
+.process-shot.is-missing span {
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--mute);
+  word-break: break-all;
+}
+
+.process-gallery figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.process-foot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+@media (min-width: 640px) {
+  .process-foot {
+    padding: 1rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #processModal,
+  #processModal #processContent,
+  .work-filter button::after {
+    transition: none !important;
+  }
+}
