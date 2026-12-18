@@ -124,11 +124,15 @@ footer[id] {
   backdrop-filter: blur(14px);
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--mute);
   white-space: nowrap;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  scrollbar-width: none;
+}
+
+.nav-pill::-webkit-scrollbar {
+  display: none;
 }
 
 @media (min-width: 480px) {
@@ -161,17 +165,8 @@ footer[id] {
 }
 
 .nav-link {
-  padding: 0.35rem 0.45rem;
   border-radius: 999px;
-  font-size: 0.75rem;
   transition: color 0.2s ease, background 0.2s ease;
-}
-
-@media (min-width: 480px) {
-  .nav-link {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.8125rem;
-  }
 }
 
 .nav-link:hover {
@@ -632,6 +627,10 @@ footer[id] {
   padding: 1.25rem;
   background: var(--surface);
   transition: background 0.2s ease;
+}
+
+#mediaGrid .media-card {
+  justify-content: flex-start;
 }
 
 @media (min-width: 640px) {

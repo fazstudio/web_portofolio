@@ -47,15 +47,15 @@
 
   <!-- FLOATING NAVBAR -->
   <header class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
-    <nav class="nav-pill" aria-label="Navigasi utama">
-      <button type="button" onclick="openProfileModal()" aria-haspopup="dialog" aria-controls="profileModal" class="nav-logo" title="Lihat profil singkat">F</button>
-      <a href="#home" class="nav-link nav-link--active">Home</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#achievements" class="nav-link">Prestasi</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Work</a>
-      <a href="#gallery" class="nav-link">Galeri</a>
-      <a href="#contact" class="nav-link">Contact</a>
+    <nav class="nav-pill overflow-x-auto max-w-[calc(100vw-1.5rem)] whitespace-nowrap" aria-label="Navigasi utama">
+      <button type="button" onclick="openProfileModal()" aria-haspopup="dialog" aria-controls="profileModal" class="nav-logo flex-shrink-0" title="Lihat profil singkat">F</button>
+      <a href="#home" class="nav-link nav-link--active flex-shrink-0 px-2.5 text-xs sm:px-3.5 sm:text-sm">Home</a>
+      <a href="#about" class="nav-link flex-shrink-0 px-2.5 text-xs sm:px-3.5 sm:text-sm">About</a>
+      <a href="#achievements" class="nav-link flex-shrink-0 px-2.5 text-xs sm:px-3.5 sm:text-sm">Prestasi</a>
+      <a href="#skills" class="nav-link flex-shrink-0 px-2.5 text-xs sm:px-3.5 sm:text-sm">Skills</a>
+      <a href="#projects" class="nav-link flex-shrink-0 px-2.5 text-xs sm:px-3.5 sm:text-sm">Work</a>
+      <a href="#gallery" class="nav-link flex-shrink-0 px-2.5 text-xs sm:px-3.5 sm:text-sm">Galeri</a>
+      <a href="#contact" class="nav-link flex-shrink-0 px-2.5 text-xs sm:px-3.5 sm:text-sm">Contact</a>
     </nav>
   </header>
 
@@ -728,37 +728,37 @@
       {
         type: 'photo',
         src: 'docs/foto by multimedia-4 (1).jpg',
-        title: 'Dokumentasi Taruna Melati Dasar',
+        title: 'Momen Interaksi & Liputan Lapangan',
         caption: 'Canon EOS 700D · Liputan kegiatan PR IPM'
       },
       {
         type: 'photo',
         src: 'docs/foto by multimedia-57.jpg',
-        title: 'Setup FOH & Live Stream MPLS',
+        title: 'Sambutan Menko Pangan RI',
         caption: 'OBS Studio & Audio Mixer · MULTIMEDIA SMK MUH 4'
       },
       {
         type: 'photo',
         src: 'docs/foto by multimedia-233.jpg',
-        title: 'Operasional Audio Mixer',
+        title: 'Liputan Kedatangan Tamu Negara',
         caption: 'Pemantauan audio langsung saat acara sekolah'
       },
       {
         type: 'photo',
         src: 'docs/foto by multimedia-242 (2).jpg',
-        title: 'Tim Multimedia di Studio',
+        title: 'Sapa Siswa SMK Muhammadiyah 4',
         caption: 'MULTIMEDIA SMK MUH 4 · Sesi produksi studio'
       },
       {
         type: 'photo',
-        src: 'docs/IMG_7358.jpg',
-        title: 'Dokumentasi BTS Kamera & Monitor',
+        src: 'docs/ayahhanda.jpg',
+        title: 'Pembina upacara di podium',
         caption: 'Canon EOS 700D · Liputan kegiatan MPLS'
       },
       {
         type: 'photo',
-        src: 'docs/IMG_7367.jpg',
-        title: 'Pengambilan Gambar Multi Angle',
+        src: 'docs/paskib.jpg',
+        title: 'Pasukan Pengibar Bendera (Paskibra)',
         caption: 'Canon EOS 700D · Dokumentasi acara sekolah'
       },
 
@@ -806,7 +806,7 @@
 
         items.forEach((item) => {
           const card = document.createElement('figure');
-          card.className = 'spec-cell p-3 space-y-2';
+          card.className = 'spec-cell media-card p-3 space-y-2';
 
           if (item.type === 'photo') {
             const btn = document.createElement('button');
@@ -831,8 +831,7 @@
           } else {
             const vidId = extractYouTubeId(item.url);
             const wrap = document.createElement('div');
-            wrap.className = 'overflow-hidden rounded-lg bg-[#111110]';
-            wrap.style.aspectRatio = '16/9';
+            wrap.style.cssText = 'position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.5rem; background: #111110; display: block;';
 
             if (vidId) {
               const iframe = document.createElement('iframe');
@@ -841,7 +840,7 @@
               iframe.loading = 'lazy';
               iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
               iframe.allowFullscreen = true;
-              iframe.className = 'w-full h-full border-0';
+              iframe.style.cssText = 'position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; border: 0; display: block;';
               wrap.appendChild(iframe);
             } else {
               wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center font-mono text-xs text-[#9c988f] p-4 text-center">Link YouTube belum valid</div>';
