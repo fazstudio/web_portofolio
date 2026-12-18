@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fathih Fathin — Portfolio</title>
+  <title>Fathih Fathin Azukhruf — Portfolio PKL</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -48,11 +48,13 @@
   <!-- FLOATING NAVBAR -->
   <header class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
     <nav class="nav-pill" aria-label="Navigasi utama">
-      <button type="button" onclick="openProfileModal()" aria-haspopup="dialog" aria-controls="profileModal" class="nav-logo" title="Klik untuk lihat profil singkat!">F</button>
+      <button type="button" onclick="openProfileModal()" aria-haspopup="dialog" aria-controls="profileModal" class="nav-logo" title="Lihat profil singkat">F</button>
       <a href="#home" class="nav-link nav-link--active">Home</a>
       <a href="#about" class="nav-link">About</a>
+      <a href="#achievements" class="nav-link">Prestasi</a>
       <a href="#skills" class="nav-link">Skills</a>
       <a href="#projects" class="nav-link">Work</a>
+      <a href="#gallery" class="nav-link">Galeri</a>
       <a href="#contact" class="nav-link">Contact</a>
     </nav>
   </header>
@@ -64,39 +66,39 @@
       <div class="hero-copy">
         <div class="status-chip">
           <span class="status-dot"></span>
-          <span class="font-mono">Status: Available for opportunities</span>
+          <span class="font-mono">Siap PKL 2027 · TKJ &amp; Multimedia</span>
         </div>
 
         <h1 class="hero-title">
-          Multimedia Systems &amp; Engineering Networks
+          Teknik Komputer, Web Development &amp; Multimedia
         </h1>
 
         <p class="hero-lead">
-          Selamat datang di portofolio saya. Nama saya <strong>Fathih Fathin Azukhruf</strong>. Saya adalah pelajar yang berfokus mendalami bidang Teknik Komputer dan Jaringan, serta memiliki ketertarikan aktif pada produksi video, manajemen siaran langsung, dan penyuntingan konten visual secara profesional.
+          Saya <strong>Fathih Fathin Azukhruf</strong>, siswa kelas XI TKJ 1 di <strong>SMK Muhammadiyah 4 Jakarta</strong> sekaligus Ketua &amp; Pembina tim Multimedia sekolah. Fokus saya mencakup dasar jaringan komputer, pengembangan aplikasi web ringan, serta produksi siaran langsung dan dokumentasi visual.
         </p>
 
         <div class="hero-actions">
           <a href="#projects" class="btn btn-solid">
-            <span>Lihat Portofolio</span>
+            <span>Lihat Hasil Kerja</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
-          <a href="#contact" class="btn btn-line">
-            <span>Hubungi Saya</span>
+          <a href="CV-Fathih-Fathin-Azukhruf.pdf" download class="btn btn-line">
+            <span>Download CV (PDF)</span>
           </a>
         </div>
 
         <figure class="byline">
-          <div class="byline-photo">
-            <img src="fathih.webp" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop'" alt="Fathih Fathin">
+          <div class="byline-photo" style="display:flex;align-items:center;justify-content:center;background:#1a1a18;color:#ece8df;font-weight:700;">
+            <img src="fathih.webp" onerror="this.style.display='none'; this.parentElement.textContent='FF';" alt="Foto Fathih Fathin Azukhruf">
           </div>
           <figcaption>
-            <p class="byline-role font-mono">TKJ &amp; Multimedia</p>
+            <p class="byline-role font-mono">SMK Muhammadiyah 4 Jakarta · XI TKJ 1</p>
             <p class="byline-name">Fathih Fathin Azukhruf</p>
           </figcaption>
         </figure>
       </div>
 
-      <!-- Panggung kartu ID 3D (di HP muncul 1 layar penuh paling atas) -->
+      <!-- Panggung kartu ID 3D -->
       <div class="hero-stage" id="lanyardStage">
         <canvas id="lanyardCanvas" aria-hidden="true"></canvas>
 
@@ -133,16 +135,16 @@
     <div class="split">
       <div>
         <h2 class="sec-label">// 01. ABOUT ME</h2>
-        <p class="sec-title">Kompetensi Teknis dan Kreatif</p>
+        <p class="sec-title">Kompetensi Teknis dan Produksi</p>
       </div>
 
       <div class="spec-grid spec-grid--pair">
         <div class="spec-cell">
           <div class="space-y-3">
             <span class="emoji-box" aria-hidden="true">💻</span>
-            <h3>Jaringan Komputer &amp; Infrastruktur</h3>
+            <h3>Jaringan &amp; Pengembangan Web</h3>
             <p>
-              Mempelajari dasar-dasar konfigurasi jaringan, perancangan jalur kabel, manajemen perangkat keras server, dan implementasi layanan cloud penunjang produktivitas jaringan komputer.
+              Terbiasa dengan konfigurasi dasar jaringan (MikroTik RouterOS, subnetting, Ruijie Cloud, Linux Debian CLI) serta membangun aplikasi web menggunakan HTML, Tailwind CSS, JavaScript, Firebase, dan Vercel.
             </p>
           </div>
         </div>
@@ -150,9 +152,9 @@
         <div class="spec-cell">
           <div class="space-y-3">
             <span class="emoji-box" aria-hidden="true">🎬</span>
-            <h3>Multimedia &amp; Produksi Visual</h3>
+            <h3>Multimedia &amp; Siaran Langsung</h3>
             <p>
-              Berpengalaman dalam pengoperasian perangkat lunak penyuntingan video serta penataan sistem penyiaran langsung (live streaming) guna mendukung kebutuhan dokumentasi dan publikasi digital.
+              Berpengalaman mengelola live streaming multi-kamera menggunakan OBS Studio, penataan audio mixer (FOH), serta produksi video dari penulisan naskah hingga proses editing dan color grading.
             </p>
           </div>
         </div>
@@ -162,41 +164,147 @@
 
   <div class="max-w-6xl mx-auto px-5 sm:px-6"><div class="ant-divider ant-divider-anim"></div></div>
 
+  <!-- ACHIEVEMENTS SECTION -->
+  <section id="achievements" class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-unfold">
+    <div class="split">
+      <div>
+        <h2 class="sec-label">// 02. PRESTASI &amp; PERAN</h2>
+        <p class="sec-title">Pencapaian &amp; Pengalaman Organisasi</p>
+      </div>
+
+      <div class="spec-grid spec-grid--pair">
+        <div class="spec-cell">
+          <div class="space-y-2">
+            <span class="tag font-mono" style="--dot:#22c55e">Juara 1 · Nov 2026</span>
+            <h3>Olimpiade Informatika (OMBN) Tingkat Jakarta Barat</h3>
+            <p>Meraih peringkat pertama pada seleksi Olimpiade Muhammadiyah Berprestasi Nasional (OMBN) bidang Informatika tingkat wilayah Jakarta Barat.</p>
+          </div>
+        </div>
+
+        <div class="spec-cell">
+          <div class="space-y-2">
+            <span class="tag font-mono" style="--dot:#22c55e">Juara 1 · Okt 2026</span>
+            <h3>Olimpiade Informatika</h3>
+            <p>Meraih peringkat pertama pada kompetisi Informatika yang berfokus pada logika pemrograman, algoritma, dan struktur data.</p>
+          </div>
+        </div>
+
+        <div class="spec-cell">
+          <div class="space-y-2">
+            <span class="tag font-mono" style="--dot:#6f8bff">Kepemimpinan · 2026</span>
+            <h3>Ketua &amp; Pembina MULTIMEDIA SMK MUH 4</h3>
+            <p>Memimpin tim multimedia sekolah dalam operasional live streaming, dokumentasi kegiatan resmi (MPLS, HUT RI, liputan acara organisasi), serta pelatihan teknis anggota.</p>
+          </div>
+        </div>
+
+        <div class="spec-cell">
+          <div class="space-y-2">
+            <span class="tag font-mono" style="--dot:#38bdf8">Produksi Film · 2026</span>
+            <h3>Sutradara &amp; Editor — Di Balik Kota: Generasi Berkemajuan</h3>
+            <p>Memimpin produksi film pendek bersama tim multimedia SMK Muhammadiyah 4 Jakarta untuk persiapan ajang OMBN 2027.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Galeri Dokumentasi Prestasi & Kegiatan -->
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <figure class="spec-cell p-3 space-y-2">
+        <div class="overflow-hidden rounded-lg bg-[#111110]" style="aspect-ratio:16/10">
+          <img src="docs/juara 1 infor.jpeg" alt="Juara 1 Olimpiade Informatika Jakarta Barat" class="w-full h-full object-cover" style="object-position: center 20%" loading="lazy">
+        </div>
+        <figcaption class="font-mono text-xs" style="color:var(--ink-2)">Juara 1 Olimpiade Informatika (OMBN) tingkat Jakarta Barat.</figcaption>
+      </figure>
+
+      <figure class="spec-cell p-3 space-y-2">
+        <div class="overflow-hidden rounded-lg bg-[#111110]" style="aspect-ratio:16/10">
+          <img src="docs/IMG-20261128-WA0040.jpg" alt="Piala dan sertifikat prestasi di studio" class="w-full h-full object-cover object-center" loading="lazy">
+        </div>
+        <figcaption class="font-mono text-xs" style="color:var(--ink-2)">Piala, piagam, dan sertifikat juara di meja kerja studio.</figcaption>
+      </figure>
+
+      <figure class="spec-cell p-3 space-y-2">
+        <div class="overflow-hidden rounded-lg bg-[#111110]" style="aspect-ratio:16/10">
+          <img src="docs/juara 1 infor2.jpeg" alt="Dokumentasi panggung penerimaan piala" class="w-full h-full object-cover object-center" loading="lazy">
+        </div>
+        <figcaption class="font-mono text-xs" style="color:var(--ink-2)">Momen penyerahan piala Olimpiade Informatika.</figcaption>
+      </figure>
+
+      <figure class="spec-cell p-3 space-y-2">
+        <div class="overflow-hidden rounded-lg bg-[#111110]" style="aspect-ratio:16/10">
+          <img src="docs/IMG-20261216-WA0011.jpg" alt="Tim Multimedia SMK Muhammadiyah 4 Jakarta" class="w-full h-full object-cover object-center" loading="lazy">
+        </div>
+        <figcaption class="font-mono text-xs" style="color:var(--ink-2)">Tim MULTIMEDIA SMK MUH 4 di ruang studio sekolah.</figcaption>
+      </figure>
+
+      <figure class="spec-cell p-3 space-y-2">
+        <div class="overflow-hidden rounded-lg bg-[#111110]" style="aspect-ratio:16/10">
+          <img src="docs/foto by multimedia-242 (1).jpg" alt="Kegiatan Taruna Melati Dasar" class="w-full h-full object-cover object-center" loading="lazy">
+        </div>
+        <figcaption class="font-mono text-xs" style="color:var(--ink-2)">Dokumentasi kegiatan Taruna Melati Dasar (TMD) PR IPM.</figcaption>
+      </figure>
+
+      <figure class="spec-cell p-3 space-y-2">
+        <div class="overflow-hidden rounded-lg bg-[#111110]" style="aspect-ratio:16/10">
+          <img src="docs/IPM.jpg" alt="Kegiatan IPM SMK Muhammadiyah 4 Jakarta" class="w-full h-full object-cover" style="object-position: center 35%" loading="lazy">
+        </div>
+        <figcaption class="font-mono text-xs" style="color:var(--ink-2)">Aktif dalam kegiatan organisasi sekolah (IPM).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-5 sm:px-6"><div class="ant-divider ant-divider-anim"></div></div>
+
   <!-- SKILLS SECTION -->
   <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-unfold">
     <div class="split">
       <div>
-        <h2 class="sec-label">// 02. TECH STACK &amp; TOOLS</h2>
+        <h2 class="sec-label">// 03. TECH STACK &amp; TOOLS</h2>
+        <p class="sec-title">Perangkat Kerja Harian</p>
       </div>
 
       <div class="spec-grid spec-grid--tools">
 
-        <!-- CapCut -->
+        <!-- Web Dev -->
         <div class="spec-cell">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <div class="tool-icon">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/capcut.svg" alt="CapCut">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/javascript.svg" alt="JavaScript">
               </div>
-              <span class="tag" style="--dot:#6f8bff">CapCut</span>
+              <span class="tag" style="--dot:#eab308">Web Dev</span>
             </div>
-            <h3>Video Editing</h3>
+            <h3>HTML, Tailwind &amp; JS</h3>
           </div>
-          <p class="spec-foot">Professional Video &amp; Shorts</p>
+          <p class="spec-foot">Frontend &amp; PWA Dasar</p>
         </div>
 
-        <!-- Lightroom -->
+        <!-- Firebase & Vercel -->
         <div class="spec-cell">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <div class="tool-icon">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/adobelightroom.svg" alt="Lightroom">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/firebase.svg" alt="Firebase">
               </div>
-              <span class="tag" style="--dot:#38bdf8">Lightroom</span>
+              <span class="tag" style="--dot:#f97316">Backend &amp; Deploy</span>
             </div>
-            <h3>Photo Editing</h3>
+            <h3>Firebase, Git &amp; Vercel</h3>
           </div>
-          <p class="spec-foot">AI Color Grading &amp; Retouch</p>
+          <p class="spec-foot">Auth, Firestore &amp; Hosting</p>
+        </div>
+
+        <!-- Mikrotik & Linux -->
+        <div class="spec-cell">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="tool-icon">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/mikrotik.svg" alt="MikroTik">
+              </div>
+              <span class="tag" style="--dot:#6f8bff">Networking</span>
+            </div>
+            <h3>MikroTik &amp; Linux CLI</h3>
+          </div>
+          <p class="spec-foot">Router, VLAN &amp; Debian VM (Basic)</p>
         </div>
 
         <!-- OBS Studio -->
@@ -206,39 +314,39 @@
               <div class="tool-icon">
                 <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/obsstudio.svg" alt="OBS Studio">
               </div>
-              <span class="tag" style="--dot:#ef5b5b">OBS</span>
+              <span class="tag" style="--dot:#ef5b5b">Broadcast</span>
             </div>
-            <h3>Live Broadcasting</h3>
+            <h3>OBS Studio &amp; Audio</h3>
           </div>
-          <p class="spec-foot">Zero-lag Live Streaming</p>
+          <p class="spec-foot">Multi-Cam &amp; Mixer FOH</p>
         </div>
 
-        <!-- Mikrotik -->
+        <!-- CapCut & DaVinci Resolve -->
         <div class="spec-cell">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <div class="tool-icon">
-                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/mikrotik.svg" alt="MikroTik">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/capcut.svg" alt="CapCut">
               </div>
-              <span class="tag" style="--dot:#6f8bff">Mikrotik Basic</span>
+              <span class="tag" style="--dot:#38bdf8">Editing</span>
             </div>
-            <h3>Network Cloud</h3>
+            <h3>CapCut &amp; DaVinci Resolve (Basic)</h3>
           </div>
-          <p class="spec-foot">Router &amp; Server Setup</p>
+          <p class="spec-foot">Video Editing &amp; Color Grading</p>
         </div>
 
-        <!-- Canva -->
+        <!-- Canva & Lightroom -->
         <div class="spec-cell">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <div class="tool-icon">
                 <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/canva.svg" alt="Canva">
               </div>
-              <span class="tag" style="--dot:#818cf8">Canva</span>
+              <span class="tag" style="--dot:#818cf8">Design</span>
             </div>
-            <h3>Visual Presentation</h3>
+            <h3>Canva &amp; Lightroom</h3>
           </div>
-          <p class="spec-foot">UI Layout &amp; Creator Pro</p>
+          <p class="spec-foot">Poster, Thumbnail &amp; Layout</p>
         </div>
 
       </div>
@@ -249,8 +357,8 @@
   <section id="projects" class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-unfold">
     <div class="split">
       <div>
-        <h2 class="sec-label">// 03. FEATURED WORK</h2>
-        <p class="sec-title">Daftar Kegiatan &amp; Proyek</p>
+        <h2 class="sec-label">// 04. FEATURED WORK</h2>
+        <p class="sec-title">Hasil Kerja &amp; Dokumentasi Proyek</p>
       </div>
 
       <div>
@@ -266,94 +374,120 @@
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="tag" style="--dot:#6f8bff">TKJ &amp; Web</span>
-              <span class="card-kind font-mono">Field Project</span>
-            </div>
-            <h3>Integrasi Kabel Jaringan &amp; Manajemen Cloud</h3>
-            <p class="card-role font-mono">Role: Network &amp; Cabling Technician</p>
-            <p>Penyusunan jalur komunikasi data jarak jauh, konfigurasi router/VLAN dasar, dan monitoring jaringan menggunakan Ruijie Cloud &amp; MikroTik.</p>
-          </div>
-          <div class="card-bottom">
-            <div class="spec-foot">Perangkat: Ruijie Cloud, MikroTik, Perangkat LAN</div>
-            <div class="card-actions">
-              <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-1" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
-              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-1" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
-            </div>
-          </div>
-        </article>
-        <article class="spec-cell" data-cat="tkj">
-          <div class="space-y-3">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="tag" style="--dot:#6f8bff">TKJ &amp; Web</span>
               <span class="card-kind font-mono">Solo Project</span>
             </div>
-            <h3>Portal Manajemen Kelas &amp; Absensi Siswa</h3>
+            <h3>Sistem Absensi Digital Sekolah (PWA)</h3>
             <p class="card-role font-mono">Role: Fullstack Web Developer</p>
-            <p>Aplikasi web pencatatan kehadiran dan manajemen data kelas dengan autentikasi dan database Firestore, di-deploy di Vercel.</p>
+            <p>Aplikasi web pencatatan kehadiran berbasis QR dinamis dengan peran pengguna bertingkat (siswa, ketua kelas, wali kelas, guru piket, BK, guru, dan admin).</p>
           </div>
           <div class="card-bottom">
-            <div class="spec-foot">Stack: HTML, Tailwind CSS, JavaScript, Firebase (Auth &amp; Firestore), Vercel</div>
+            <div class="spec-foot">Stack: HTML, Tailwind CSS, JS, Firebase (Auth &amp; Firestore)</div>
             <div class="card-actions">
               <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-2" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
-              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-2" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-2" target="_blank" rel="noopener noreferrer">Repo GitHub ↗</a>
             </div>
           </div>
         </article>
+
         <article class="spec-cell" data-cat="tkj">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="tag" style="--dot:#6f8bff">TKJ &amp; Web</span>
-              <span class="card-kind font-mono">Solo Project</span>
+              <span class="card-kind font-mono">Client Project</span>
             </div>
-            <h3>Tahsin Hub &amp; Nulikids Educational Platform</h3>
-            <p class="card-role font-mono">Role: Frontend &amp; System Architect</p>
-            <p>Web interaktif (audio sync dan lembar kerja edukasi) dengan arsitektur ringan tanpa loading berat.</p>
+            <h3>Nulikids Educational Worksheet</h3>
+            <p class="card-role font-mono">Role: Frontend &amp; System Developer</p>
+            <p>Website lembar kerja edukasi dengan autentikasi Firebase, penyimpanan aset Cloudinary, halaman admin blog, dan gerbang unduhan terintegrasi.</p>
           </div>
           <div class="card-bottom">
-            <div class="spec-foot">Stack: Vanilla JS, Firebase, Cloudinary</div>
+            <div class="spec-foot">Stack: Vanilla JS, Firebase, Cloudinary, Vercel</div>
             <div class="card-actions">
               <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-3" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
-              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-3" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-3" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
             </div>
           </div>
         </article>
+
+        <article class="spec-cell" data-cat="tkj">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="tag" style="--dot:#6f8bff">TKJ &amp; Web</span>
+              <span class="card-kind font-mono">Field Project</span>
+            </div>
+            <h3>Konfigurasi Jaringan &amp; Monitoring Cloud</h3>
+            <p class="card-role font-mono">Role: Network &amp; Cabling Technician</p>
+            <p>Penyusunan jalur kabel jaringan, konfigurasi dasar router MikroTik/VLAN, dan pemantauan perangkat menggunakan Ruijie Cloud.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="spec-foot">Perangkat: Ruijie Cloud, MikroTik, WinBox, Kabel LAN</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-1" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-1" target="_blank" rel="noopener noreferrer">Web Kelas ↗</a>
+            </div>
+          </div>
+        </article>
+
         <article class="spec-cell" data-cat="media">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="tag" style="--dot:#38bdf8">Multimedia &amp; Tim</span>
               <span class="card-kind font-mono">Team Production</span>
             </div>
-            <h3>Sistem Siaran Langsung &amp; Tata Suara Event</h3>
-            <p class="card-role font-mono">Role: Live Stream &amp; Audio Operator</p>
-            <p>Pengelolaan multi-camera live streaming, routing audio FOH, dan tampilan layar ganda untuk kegiatan sekolah.</p>
+            <h3>Portal Multimedia &amp; Live Streaming Sekolah</h3>
+            <p class="card-role font-mono">Role: Ketua Tim, Live Stream &amp; Audio Operator</p>
+            <p>Pengelolaan siaran langsung multi-kamera, routing audio FOH, serta website profil dan galeri kegiatan MULTIMEDIA SMK MUH 4.</p>
           </div>
           <div class="card-bottom">
             <div class="spec-foot">Perangkat: OBS Studio, Yamaha MG16XU, Canon EOS 700D</div>
             <div class="card-actions">
               <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-4" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
-              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-4" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-4" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
             </div>
           </div>
         </article>
+
         <article class="spec-cell" data-cat="media">
           <div class="space-y-3">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="tag" style="--dot:#38bdf8">Multimedia &amp; Tim</span>
               <span class="card-kind font-mono">Team Production</span>
             </div>
-            <h3>Produksi Film Pendek &amp; Dokumentasi Visual</h3>
+            <h3>Film Pendek &amp; Dokumentasi Acara</h3>
             <p class="card-role font-mono">Role: Scriptwriter, DOP &amp; Editor</p>
-            <p>Pembuatan film pendek dan dokumentasi acara, mulai dari penyusunan naskah, pengambilan gambar, hingga color grading.</p>
+            <p>Produksi film pendek <em>Di Balik Kota: Generasi Berkemajuan</em> (OMBN 2027), episode podcast studio, serta dokumentasi acara MPLS dan HUT RI.</p>
           </div>
           <div class="card-bottom">
-            <div class="spec-foot">Perangkat: Canon EOS 700D, CapCut, Lightroom</div>
+            <div class="spec-foot">Perangkat: Canon EOS 700D, CapCut, DaVinci Resolve, Lightroom</div>
             <div class="card-actions">
               <button type="button" class="btn btn-solid btn-sm" data-doc-open="project-5" aria-haspopup="dialog" aria-controls="processModal">Lihat Proses</button>
-              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-5" target="_blank" rel="noopener noreferrer">Live / Hasil ↗</a>
+              <a href="#" class="btn btn-line btn-sm" data-doc-link="project-5" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
             </div>
           </div>
         </article>
 
         </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-5 sm:px-6"><div class="ant-divider ant-divider-anim"></div></div>
+
+  <!-- GALLERY & YOUTUBE SHOWCASE SECTION -->
+  <section id="gallery" class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-20 scroll-unfold">
+    <div class="split">
+      <div>
+        <h2 class="sec-label">// 05. GALERI &amp; VIDEO</h2>
+        <p class="sec-title">Hasil Foto &amp; Video YouTube</p>
+      </div>
+
+      <div>
+        <div class="work-filter" role="group" aria-label="Filter galeri media">
+          <button type="button" data-media-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" data-media-filter="photo" aria-pressed="false">Foto Karya</button>
+          <button type="button" data-media-filter="youtube" aria-pressed="false">Video YouTube</button>
+        </div>
+
+        <div id="mediaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
       </div>
     </div>
   </section>
@@ -366,15 +500,24 @@
       <h2 class="footer-title">Kontak</h2>
 
       <div class="space-y-6">
-        <p class="footer-copy">Silakan hubungi melalui alamat surel di bawah ini untuk keperluan komunikasi profesional atau kerja sama.</p>
-        <div>
-          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=fathihfathin@gmail.com&amp;su=Halo%20Fathih%2C%20Saya%20ingin%20bekerjasama" target="_blank" rel="noopener noreferrer" class="btn btn-solid" style="padding:1rem 1.75rem">
-            Kirim Surel (Gmail Web)
+        <p class="footer-copy">Terbuka untuk kesempatan Praktik Kerja Lapangan (PKL) di bidang Jaringan Komputer, IT Support, Web Development, maupun Multimedia.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="mailto:fathihfathin@gmail.com?subject=Kesempatan%20PKL%20-%20Fathih%20Fathin%20Azukhruf" class="btn btn-solid" style="padding:0.9rem 1.5rem">
+            Kirim Email
+          </a>
+          <a href="https://github.com/fazstudio" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="padding:0.9rem 1.5rem">
+            GitHub ↗
+          </a>
+          <a href="https://instagram.com/tihhzxk" target="_blank" rel="noopener noreferrer" class="btn btn-line" style="padding:0.9rem 1.5rem">
+            Instagram ↗
+          </a>
+          <a href="CV-Fathih-Fathin-Azukhruf.pdf" download class="btn btn-line" style="padding:0.9rem 1.5rem">
+            Download CV
           </a>
         </div>
       </div>
     </div>
-    <p class="footer-legal">© 2026 Fathih Fathin Azukhruf. All rights reserved.</p>
+    <p class="footer-legal">© 2026 Fathih Fathin Azukhruf · SMK Muhammadiyah 4 Jakarta (XI TKJ 1).</p>
   </footer>
 
   <!-- MODAL PROFILE -->
@@ -383,14 +526,14 @@
       <button type="button" onclick="closeProfileModal()" aria-label="Tutup" class="modal-x">✕</button>
 
       <div class="space-y-4">
-        <span class="tag font-mono">// Behind The Screen</span>
+        <span class="tag font-mono">// Profil Singkat</span>
 
         <h3 id="profileModalTitle" class="text-2xl font-semibold tracking-tight" style="color:var(--ink)">Fathih Fathin Azukhruf</h3>
 
         <div class="space-y-3 text-sm leading-relaxed max-h-[60vh] overflow-y-auto pr-2" style="color:var(--ink-2)">
-          <p>Halo! Selain sibuk ngulik konfigurasi jaringan komputer dan routing router di sekolah, gw punya ketertarikan mendalam di dunia multimedia, videografi, dan live broadcasting.</p>
-          <p>Bagi gw, teknologi jaringan dan seni visual itu punya pola yang mirip: <strong style="color:var(--ink)">keduanya butuh presisi, alur yang jelas, dan kreativitas</strong> biar hasilnya maksimal pas dieksekusi di lapangan.</p>
-          <p>Mulai dari megang tata suara (audio mixer), ngurusin OBS Studio buat siaran langsung acara sekolah, sampai nyusun script film dan portofolio digital kayak gini—semuanya dilakuin buat terus nambah skill dan pengalaman nyata.</p>
+          <p>Saya adalah siswa kelas XI Teknik Komputer dan Jaringan (TKJ 1) di SMK Muhammadiyah 4 Jakarta yang berdomisili di Jakarta Barat. Selain mendalami konfigurasi jaringan dan pengembangan aplikasi web, saya aktif memimpin tim Multimedia sekolah.</p>
+          <p>Bagi saya, pekerjaan teknis jaringan dan produksi visual memiliki prinsip yang sama: <strong style="color:var(--ink)">membutuhkan ketelitian, alur kerja yang terstruktur, dan eksekusi yang rapi di lapangan</strong>.</p>
+          <p>Melalui kesempatan Praktik Kerja Lapangan (PKL), saya ingin menerapkan keterampilan yang sudah dipelajari di sekolah sekaligus mendapatkan pengalaman kerja langsung di lingkungan industri.</p>
         </div>
 
         <div class="pt-4 flex justify-end" style="border-top:1px solid var(--line)">
@@ -435,6 +578,24 @@
     </div>
   </div>
 
+  <!-- LIGHTBOX MODAL FOTO -->
+  <div id="lightboxModal" role="dialog" aria-modal="true" aria-label="Pratinjau foto" aria-hidden="true"
+       class="fixed inset-0 z-[100000] hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm">
+    <button type="button" id="lbClose" aria-label="Tutup foto"
+            class="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/20 bg-black/60 text-white hover:bg-white/10">✕</button>
+    <button type="button" id="lbPrev" aria-label="Foto sebelumnya"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-white/20 bg-black/60 text-white hover:bg-white/10">‹</button>
+    <button type="button" id="lbNext" aria-label="Foto berikutnya"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-white/20 bg-black/60 text-white hover:bg-white/10">›</button>
+
+    <figure class="max-w-5xl w-full flex flex-col items-center gap-3">
+      <img id="lbImg" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-lg object-contain border border-white/10 bg-[#111110]">
+      <figcaption class="text-center space-y-1">
+        <p id="lbTitle" class="text-sm font-medium text-[#ece8df]"></p>
+        <p id="lbCap" class="font-mono text-xs text-[#9c988f]"></p>
+      </figcaption>
+    </figure>
+  </div>
 
   <!-- JAVASCRIPT MODAL INTERACTION -->
   <script>
@@ -466,23 +627,18 @@
     });
   </script>
 
-  <!-- DATA DOKUMENTASI PROSES (edit di sini) -->
+  <!-- DATA DOKUMENTASI PROSES -->
   <script>
-    /* Cara edit:
-       - gallery.src      : path foto lokal (taruh file di folder docs/), rasio terbaik 16:9
-       - gallery.caption  : keterangan teknis di bawah foto
-       - externalLink     : link hasil jadi / demo / YouTube / Drive ('' = tombol dinonaktifkan)
-       - Teks di bawah ini masih draf; ganti dengan cerita & tahun sebenarnya. */
     const PROJECT_DOCS = {
       'project-1': {
-        title: 'Integrasi Kabel Jaringan & Manajemen Cloud',
+        title: 'Konfigurasi Jaringan & Monitoring Cloud',
         role: 'Network & Cabling Technician',
         year: '2026',
-        challenge: 'Titik jaringan berada berjauhan sehingga jalur data harus disusun rapi dan stabil, sementara perangkat perlu bisa dipantau tanpa harus selalu hadir di lokasi.',
+        challenge: 'Titik jaringan berada berjauhan sehingga jalur data harus disusun rapi dan stabil, sementara perangkat perlu dipantau tanpa harus selalu berada di lokasi.',
         solution: [
-          'Survei titik dan rancang jalur kabel jarak jauh sesuai kebutuhan lapangan.',
-          'Pasang dan uji kabel (crimping, tes konektivitas) sebelum perangkat dinyalakan.',
-          'Konfigurasi dasar router MikroTik dan segmentasi VLAN.',
+          'Survei titik dan rancang jalur kabel sesuai kebutuhan lapangan.',
+          'Pasang dan uji kabel (crimping, tes konektivitas) sebelum perangkat diaktifkan.',
+          'Konfigurasi dasar router MikroTik dan segmentasi VLAN melalui WinBox.',
           'Daftarkan perangkat ke Ruijie Cloud untuk monitoring jarak jauh.'
         ],
         gallery: [
@@ -490,77 +646,275 @@
           { src: 'docs/project-1-2.webp', caption: 'Konfigurasi router/VLAN melalui WinBox.' },
           { src: 'docs/project-1-3.webp', caption: 'Dashboard monitoring Ruijie Cloud.' }
         ],
-        externalLink: ''
+        externalLink: 'https://webkelas11tkj1.vercel.app'
       },
       'project-2': {
-        title: 'Portal Manajemen Kelas & Absensi Siswa',
+        title: 'Sistem Absensi Digital Sekolah (PWA)',
         role: 'Fullstack Web Developer',
         year: '2026',
-        challenge: 'Pencatatan kehadiran manual rawan salah dan sulit direkap, sedangkan data kelas perlu dikelola dari satu tempat dan aman diakses.',
+        challenge: 'Pencatatan kehadiran manual rawan salah dan sulit direkap, sedangkan setiap peran di sekolah membutuhkan hak akses yang berbeda.',
         solution: [
-          'Rancang struktur koleksi Firestore untuk siswa, kelas, dan absensi.',
-          'Bangun antarmuka dengan HTML + Tailwind CSS dan logika JavaScript.',
-          'Pasang Firebase Auth agar hanya pengguna terdaftar yang bisa masuk.',
-          'Deploy ke Vercel lewat repository GitHub.'
+          'Rancang struktur koleksi Firestore dan aturan keamanan (Firestore Rules) berbasis peran.',
+          'Bangun antarmuka dengan HTML, Tailwind CSS, dan JavaScript.',
+          'Pasang Firebase Authentication (Google Sign-In) dan sistem pemindaian QR dinamis.',
+          'Deploy ke Vercel dan kelola kode melalui repository GitHub.'
         ],
         gallery: [
-          { src: 'web.png', caption: 'Halaman absensi siswa.' },
-          { src: 'databest.png', caption: 'Struktur data di Firestore.' }
+          { src: 'docs/project-2-coding-vscode.jpeg', caption: 'Proses pengembangan app.js dan index.html di VS Code.' },
+          { src: 'web.png', caption: 'Antarmuka absensi siswa.' },
+          { src: 'databest.png', caption: 'Struktur koleksi data di Firebase Firestore.' }
         ],
-        externalLink: ''
+        externalLink: 'https://github.com/fazstudio/absen-digital'
       },
       'project-3': {
-        title: 'Tahsin Hub & Nulikids Educational Platform',
-        role: 'Frontend & System Architect',
+        title: 'Nulikids Educational Worksheet',
+        role: 'Frontend & System Developer',
         year: '2026',
-        challenge: 'Fitur audio sync dan lembar kerja harus tetap cepat dibuka di HP dengan koneksi biasa, tanpa framework berat.',
+        challenge: 'Halaman lembar kerja dan aset gambar harus tetap cepat dibuka di perangkat mobile dengan koneksi standar, tanpa framework berat.',
         solution: [
-          'Pilih arsitektur Vanilla JS agar bundel tetap kecil.',
-          'Simpan data di Firebase dan simpan berkas (audio/PDF) di Cloudinary.',
-          'Sinkronkan pemutaran audio dengan tampilan teks.',
-          'Uji di perangkat mobile dan rapikan waktu muat.'
+          'Gunakan arsitektur Vanilla JS agar ukuran bundel tetap ringan.',
+          'Simpan data di Firebase Firestore dan berkas media di Cloudinary.',
+          'Bangun fitur editor blog admin dan gerbang unduhan formulir.',
+          'Deploy ke Vercel dan uji responsivitas di layar ponsel.'
         ],
         gallery: [
-          { src: 'tahsin.png', caption: 'Tampilan ruang belajar Tahsin Hub.' },
+          { src: 'tahsin.png', caption: 'Tampilan ruang belajar.' },
           { src: 'kids.png', caption: 'Halaman lembar kerja Nulikids.' }
         ],
-        externalLink: ''
+        externalLink: 'https://english-worksheets.vercel.app'
       },
       'project-4': {
-        title: 'Sistem Siaran Langsung & Tata Suara Event',
-        role: 'Live Stream & Audio Operator',
+        title: 'Portal Multimedia & Live Streaming Sekolah',
+        role: 'Ketua Tim, Live Stream & Audio Operator',
         year: '2026',
-        challenge: 'Siaran multi-kamera harus berjalan tanpa jeda dan audio tetap bersih selama acara berlangsung, dengan layar ganda untuk presentasi.',
+        challenge: 'Siaran langsung multi-kamera dan tata suara acara sekolah harus berjalan stabil tanpa gangguan audio selama kegiatan berlangsung.',
         solution: [
-          'Atur scene dan sumber multi-camera di OBS Studio.',
-          'Routing audio FOH dari Yamaha MG16XU ke output siaran dan sound system.',
-          'Siapkan tampilan layar ganda untuk presentasi.',
-          'Cek ulang level audio dan koneksi sebelum acara dimulai.'
+          'Atur scene dan sumber multi-kamera di OBS Studio.',
+          'Routing audio FOH dari mixer Yamaha MG16XU ke output siaran dan sound system.',
+          'Cek ulang level audio, kabel (menggunakan gaffer tape), dan koneksi internet sebelum acara.',
+          'Publikasikan hasil dokumentasi melalui portal web MULTIMEDIA SMK MUH 4.'
         ],
         gallery: [
-          { src: 'docs/project-4-1.webp', caption: 'Meja operator: OBS Studio dan Yamaha MG16XU.' },
-          { src: 'docs/project-4-2.webp', caption: 'Penataan kamera Canon EOS 700D di lokasi.' }
+          { src: 'docs/foh.jpg', caption: 'Setup audio mixer dan OBS Studio saat acara MPLS sekolah.' },
+          { src: 'docs/foh2.jpg', caption: 'Operasional meja FOH dan pemantauan audio secara langsung.' },
+          { src: 'docs/project-5-bts-angle.jpg', caption: 'Dokumentasi kamera DSLR & tripod dengan monitor audio di kelas.' }
         ],
-        externalLink: ''
+        externalLink: 'https://web-multimedia-smkm4-jakarta.vercel.app'
       },
       'project-5': {
-        title: 'Produksi Film Pendek & Dokumentasi Visual',
+        title: 'Film Pendek & Dokumentasi Acara',
         role: 'Scriptwriter, DOP & Editor',
         year: '2026',
-        challenge: 'Satu orang memegang tiga tahap sekaligus (naskah, pengambilan gambar, penyuntingan), sehingga alur kerja harus terstruktur agar hasil konsisten.',
+        challenge: 'Menjaga konsistensi visual dan alur cerita dari tahap naskah, pengambilan gambar, hingga proses penyuntingan bersama tim siswa.',
         solution: [
-          'Susun naskah dan daftar shot sebelum produksi.',
-          'Ambil gambar dengan Canon EOS 700D sesuai daftar shot.',
-          'Edit di CapCut dan lakukan color grading.',
-          'Olah foto dokumentasi di Lightroom.'
+          'Susun naskah dan daftar shot sebelum hari produksi.',
+          'Ambil gambar menggunakan Canon EOS 700D dengan lensa kit 18–55mm dan filter ND.',
+          'Sunting video dan sesuaikan warna di CapCut serta DaVinci Resolve.',
+          'Olah foto dokumentasi di Lightroom untuk publikasi media sosial.'
         ],
         gallery: [
-          { src: 'docs/project-5-1.webp', caption: 'Proses pengambilan gambar di lokasi.' },
-          { src: 'docs/project-5-2.webp', caption: 'Color grading pada timeline.' }
+          { src: 'docs/project-5-bts-tripod.jpg', caption: 'Briefing dan pengarahan adegan bersama talent di lokasi.' },
+          { src: 'docs/project-5-editing-capcut.jpeg', caption: 'Proses editing timeline di CapCut dengan setup multi-monitor.' }
         ],
-        externalLink: ''
+        externalLink: 'https://instagram.com/tihhzxk'
       }
     };
+  </script>
+
+  <!-- DATA GALERI FOTO & VIDEO YOUTUBE (TINGGAL EDIT DI SINI) -->
+  <script>
+    const MEDIA_WORKS = [
+      // === FOTO KARYA ===
+      {
+        type: 'photo',
+        src: 'docs/foto by multimedia-4 (1).jpg',
+        title: 'Dokumentasi Taruna Melati Dasar',
+        caption: 'Canon EOS 700D · Liputan kegiatan PR IPM'
+      },
+      {
+        type: 'photo',
+        src: 'docs/foto by multimedia-57.jpg',
+        title: 'Setup FOH & Live Stream MPLS',
+        caption: 'OBS Studio & Audio Mixer · MULTIMEDIA SMK MUH 4'
+      },
+      {
+        type: 'photo',
+        src: 'docs/foto by multimedia-233.jpg',
+        title: 'Operasional Audio Mixer',
+        caption: 'Pemantauan audio langsung saat acara sekolah'
+      },
+      {
+        type: 'photo',
+        src: 'docs/foto by multimedia-242 (2).jpg',
+        title: 'Tim Multimedia di Studio',
+        caption: 'MULTIMEDIA SMK MUH 4 · Sesi produksi studio'
+      },
+      {
+        type: 'photo',
+        src: 'docs/IMG_7358.jpg',
+        title: 'Dokumentasi BTS Kamera & Monitor',
+        caption: 'Canon EOS 700D · Liputan kegiatan MPLS'
+      },
+      {
+        type: 'photo',
+        src: 'docs/IMG_7367.jpg',
+        title: 'Pengambilan Gambar Multi Angle',
+        caption: 'Canon EOS 700D · Dokumentasi acara sekolah'
+      },
+
+
+      // === VIDEO YOUTUBE ===
+      // Ganti `url` dengan link YouTube video / live streaming karya lu & tim!
+      {
+        type: 'youtube',
+        url: 'https://www.youtube.com/embed/PqJ32UU1IRU?si=61Niofn99W29m8Xk',
+        title: 'Tim 1 SMK Muhammadiyah 4 Jakarta',
+        caption: 'Karya tim MULTIMEDIA SMK MUH 4 · OMBN 2027'
+      },
+      {
+        type: 'youtube',
+        url: 'https://www.youtube.com/embed/9ptD3-p5KRI?si=3GLmQtcc2ZzZgw5F',
+        title: 'OMBN 2027 Film Pendek',
+        caption: 'Tim 2 SMK Muhammadiyah 4 Jakarta - Di Balik Kota'
+      }
+    ];
+  </script>
+
+  <!-- JAVASCRIPT GALERI + YOUTUBE EMBED + LIGHTBOX -->
+  <script>
+    (function () {
+      const grid = document.getElementById('mediaGrid');
+      const filterBtns = document.querySelectorAll('[data-media-filter]');
+      const lb = document.getElementById('lightboxModal');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbCap = document.getElementById('lbCap');
+      const photos = MEDIA_WORKS.filter((m) => m.type === 'photo');
+      let currentPhotoIdx = 0;
+
+      function extractYouTubeId(input) {
+        if (!input) return '';
+        const trimmed = input.trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+        const m = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        return m ? m[1] : '';
+      }
+
+      function render(filter = 'all') {
+        grid.replaceChildren();
+        const items = MEDIA_WORKS.filter((m) => filter === 'all' || m.type === filter);
+
+        items.forEach((item) => {
+          const card = document.createElement('figure');
+          card.className = 'spec-cell p-3 space-y-2';
+
+          if (item.type === 'photo') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'block w-full overflow-hidden rounded-lg bg-[#111110] cursor-zoom-in group';
+            btn.style.aspectRatio = '16/10';
+            btn.setAttribute('aria-label', 'Perbesar foto: ' + item.title);
+
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.title;
+            img.loading = 'lazy';
+            img.className = 'w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105';
+            btn.appendChild(img);
+
+            btn.addEventListener('click', () => {
+              currentPhotoIdx = photos.indexOf(item);
+              openLightbox();
+            });
+
+            card.appendChild(btn);
+          } else {
+            const vidId = extractYouTubeId(item.url);
+            const wrap = document.createElement('div');
+            wrap.className = 'overflow-hidden rounded-lg bg-[#111110]';
+            wrap.style.aspectRatio = '16/9';
+
+            if (vidId) {
+              const iframe = document.createElement('iframe');
+              iframe.src = 'https://www.youtube-nocookie.com/embed/' + vidId + '?rel=0';
+              iframe.title = item.title;
+              iframe.loading = 'lazy';
+              iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+              iframe.allowFullscreen = true;
+              iframe.className = 'w-full h-full border-0';
+              wrap.appendChild(iframe);
+            } else {
+              wrap.innerHTML = '<div class="w-full h-full flex items-center justify-center font-mono text-xs text-[#9c988f] p-4 text-center">Link YouTube belum valid</div>';
+            }
+            card.appendChild(wrap);
+          }
+
+          const cap = document.createElement('figcaption');
+          cap.className = 'space-y-1';
+          const badgeColor = item.type === 'photo' ? '#38bdf8' : '#ef4444';
+          const badgeLabel = item.type === 'photo' ? 'Foto' : 'YouTube';
+          cap.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm font-medium" style="color:var(--ink)">${item.title}</strong>
+              <span class="tag font-mono" style="--dot:${badgeColor};flex-shrink:0">${badgeLabel}</span>
+            </div>
+            <p class="font-mono text-xs" style="color:var(--ink-2)">${item.caption || ''}</p>
+          `;
+          card.appendChild(cap);
+          grid.appendChild(card);
+        });
+      }
+
+      function updateLightbox() {
+        const p = photos[currentPhotoIdx];
+        if (!p) return;
+        lbImg.src = p.src;
+        lbImg.alt = p.title;
+        lbTitle.textContent = p.title;
+        lbCap.textContent = (p.caption || '') + ' (' + (currentPhotoIdx + 1) + '/' + photos.length + ')';
+      }
+
+      function openLightbox() {
+        updateLightbox();
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function step(delta) {
+        if (!photos.length) return;
+        currentPhotoIdx = (currentPhotoIdx + delta + photos.length) % photos.length;
+        updateLightbox();
+      }
+
+      filterBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          filterBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          render(b.dataset.mediaFilter);
+        });
+      });
+
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+      document.getElementById('lbNext').addEventListener('click', () => step(1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      });
+
+      render('all');
+    })();
   </script>
 
   <!-- JAVASCRIPT PROJECTS: FILTER + MODAL PROSES -->
@@ -570,7 +924,6 @@
       const filterBtns = document.querySelectorAll('.work-filter [data-filter]');
       const cells = Array.from(grid.querySelectorAll('.spec-cell'));
 
-      /* Link "Live / Hasil" diambil dari PROJECT_DOCS; kosong = nonaktif */
       function setExternal(a, url) {
         if (url) {
           a.href = url;
@@ -589,7 +942,6 @@
         setExternal(a, d && d.externalLink);
       });
 
-      /* Filter kategori */
       function applyFilter(key) {
         filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
         const visible = [];
@@ -599,13 +951,11 @@
           c.classList.remove('is-wide');
           if (show) visible.push(c);
         });
-        /* jumlah ganjil: sel terakhir melebar agar tidak ada kotak kosong */
         if (visible.length % 2 === 1 && visible.length > 1) visible[visible.length - 1].classList.add('is-wide');
       }
       filterBtns.forEach((b) => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
       applyFilter('all');
 
-      /* Modal dokumentasi proses */
       const pm = document.getElementById('processModal');
       const el = (id) => document.getElementById(id);
       let pmLastFocused = null;
@@ -695,7 +1045,6 @@
     })();
   </script>
 
-
   <!-- LANYARD ID CARD 3D -->
   <script type="module">
     import * as THREE from 'three';
@@ -764,7 +1113,6 @@
         const isMobile = window.innerWidth < 1024;
         currentViewH = isMobile ? 8.3 : 7.5;
         const camDist = (currentViewH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-        // Di mobile, geser titik tengah kamera sedikit ke bawah agar kartu tidak nabrak navbar atas dan hint bawah
         const offsetY = isMobile ? 0.15 : 0.25;
         camera.position.set(0, ANCHOR_Y + offsetY - currentViewH / 2, camDist);
         camera.lookAt(0, camera.position.y, 0);
@@ -781,9 +1129,6 @@
 
       const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
-      /* =============================================================
-         TEKSTUR KARTU
-         ============================================================= */
       function ctxRoundRect(ctx, x, y, w, h, r) {
         ctx.beginPath();
         ctx.moveTo(x + r, y);
@@ -861,9 +1206,7 @@
 
         if (photo) {
           try { ctx.getImageData(0, 0, 1, 1); }
-          catch (e) {
-            paintPhoto(null);
-          }
+          catch (e) { paintPhoto(null); }
         }
 
         ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -983,7 +1326,7 @@
         ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = LOOK.paper;
         ctx.font = `600 44px ${SANS}`;
-        ctx.fillText(isWeb ? 'Pindai untuk buka portofolio' : 'Pindai untuk kirim surel', W / 2, qy + qs + 100);
+        ctx.fillText(isWeb ? 'Pindai untuk buka portofolio' : 'Pindai untuk kirim email', W / 2, qy + qs + 100);
         ctx.fillStyle = '#8d897f';
         ctx.font = `500 26px ${MONO}`;
         ctx.fillText(isWeb ? location.host : PROFILE.email, W / 2, qy + qs + 150);
@@ -1038,9 +1381,6 @@
 
       paintAll(null);
 
-      /* =============================================================
-         MODEL 3D KARTU
-         ============================================================= */
       function addRoundedRect(path, x, y, w, h, r) {
         path.moveTo(x + r, y);
         path.lineTo(x + w - r, y);
@@ -1115,7 +1455,6 @@
 
       scene.add(cardGroup);
 
-      /* ---------- Tali ---------- */
       const strapGeo = new THREE.BufferGeometry();
       const sPos = new Float32Array(STRAP_N * 2 * 3);
       const sUv  = new Float32Array(STRAP_N * 2 * 2);
@@ -1136,9 +1475,6 @@
       strapMesh.frustumCulled = false;
       scene.add(strapMesh);
 
-      /* =============================================================
-         FISIKA
-         ============================================================= */
       const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -32, 0) });
       world.solver.iterations = 24;
       const NO_COLLIDE = { collisionFilterGroup: 0, collisionFilterMask: 0 };
@@ -1208,9 +1544,6 @@
       }
       flipBtn?.addEventListener('click', () => flip());
 
-      /* =============================================================
-         INTERAKSI
-         ============================================================= */
       const raycaster = new THREE.Raycaster();
       const ndc = new THREE.Vector2();
       const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
@@ -1294,9 +1627,6 @@
         if (t && pick(t)) e.preventDefault();
       }, { passive: false });
 
-      /* =============================================================
-         RENDER LOOP
-         ============================================================= */
       const strapCurvePts = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
       const strapCurve = new THREE.CatmullRomCurve3(strapCurvePts, false, 'centripetal');
       const pivotLocal = new CANNON.Vec3(0, PIVOT_Y, 0);
